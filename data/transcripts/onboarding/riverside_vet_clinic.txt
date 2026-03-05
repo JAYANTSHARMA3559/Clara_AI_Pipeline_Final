@@ -1,0 +1,39 @@
+Onboarding Rep: Hey Dr. Weatherford, it's Dana from Clara AI. Let's finalize your agent config today.
+
+Client: Hi Dana, sounds good. Let's run through everything.
+
+Onboarding Rep: So business hours — Monday through Friday seven thirty to six, Saturdays eight to noon. All Pacific time. Still accurate?
+
+Client: Mostly. We extended our Saturday hours. Now it's eight AM to two PM on Saturdays. We've been getting more weekend demand so Dr. Patel, our new associate, covers Saturdays now.
+
+Onboarding Rep: Great, so Saturdays eight to two with Dr. Patel. Services — wellness exams, vaccinations, dental cleanings, spay and neuter, diagnostics, dermatology. You refer out orthopedic surgery. Anything new?
+
+Client: We started doing acupuncture for pets. It's gotten really popular actually. And we also now offer in-house ultrasound services instead of referring out for those.
+
+Onboarding Rep: Nice additions. Emergencies — you mentioned referring after-hours emergencies to Portland Emergency Vet Hospital at 503-555-0199. Is that still the plan?
+
+Client: Mostly, but we made a small change. For our established patients — animals we've seen at least once — we want to offer a callback from Dr. Patel within 30 minutes for after-hours urgent concerns. She volunteered for that. So the flow should be: ask if they're an established patient. If yes, try transferring to Dr. Patel first. If she isn't available or the person isn't our patient, give them the emergency hospital number.
+
+Onboarding Rep: That's a great personalized touch. During business hours — Angela and Kim at the front desk?
+
+Client: Yes, same setup. Angela is still the primary for emergency triage during the day. Kim handles routine calls. One thing to add though — if someone is calling about medication refills, the agent should ask for the pet's name and the medication name, and let them know we'll have it ready for pickup within two hours.
+
+Onboarding Rep: That'll save a lot of back and forth. After-hours non-emergency?
+
+Client: Take a message — name, phone, pet's name, what they need. We call back when we open.
+
+Onboarding Rep: Cornerstone still your records system?
+
+Client: Yes, Cornerstone by IDEXX. Same rules — no direct booking.
+
+Onboarding Rep: Address — 3420 SE Hawthorne Boulevard?
+
+Client: That's right.
+
+Onboarding Rep: Anything else I should know?
+
+Client: One thing — we get a lot of calls asking about our boarding services. We don't do boarding, but we partner with Happy Tails Pet Resort. Their number is 503-555-0234. If someone asks about boarding, give them that referral.
+
+Onboarding Rep: Perfect, we'll build that referral path in. I think we're all set, Dr. Weatherford.
+
+Client: Great. Thanks, Dana.

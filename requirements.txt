@@ -1,0 +1,8 @@
+# Clara AI Automation Pipeline
+# Zero-cost dependencies only
+
+# Core
+jsonschema>=4.17.0
+
+# Utilities
+python-dateutil>=2.8.0

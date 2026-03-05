@@ -1,0 +1,51 @@
+{
+  "notes": "Yes, those are correct. One update though — we're going to start opening on the first Saturday of each month from nine to two PM. That's for our special community dental day. Free cleanings for kids. | Correct. Oh, one more thing — we now have a Spanish language option. If a caller speaks Spanish, we'd want the agent to know that Tanya is bilingual and can help them.",
+  "office_address": "7855 Convoy Court, Suite 200",
+  "integration_constraints": [
+    "Uses Dentrix — do not book directly"
+  ],
+  "after_hours_flow_summary": "Take a message with caller's name, phone, and reason for calling. Follow up next business day.",
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "questions_or_unknowns": [
+    "business_hours.timezone could not be determined from the transcript"
+  ],
+  "account_id": "SDC-002",
+  "emergency_definition": [
+    "Broken Crown",
+    "Knocked-Out Tooth",
+    "Severe Tooth Pain",
+    "Severe Pain",
+    "Uncontrolled Bleeding"
+  ],
+  "services_supported": [
+    "Cleaning",
+    "Crown",
+    "Filling",
+    "Invisalign",
+    "Orthodontic",
+    "Veneer",
+    "Whitening",
+    "Dental Implant"
+  ],
+  "office_hours_flow_summary": "Route calls to the front desk during business hours.",
+  "emergency_routing_rules": {
+    "on_call_contact": "Ramirez",
+    "callback_window": "an hours",
+    "note": "no routing rules extracted"
+  },
+  "business_hours": {
+    "days": "Monday through Thursday",
+    "start": "8:30 AM",
+    "end": "5:00 PM",
+    "timezone": "US/Pacific"
+  },
+  "non_emergency_routing_rules": {
+    "receptionist": "Tanya",
+    "intake": "She",
+    "note": "no routing rules extracted"
+  },
+  "company_name": "Sunshine Dental Care"
+}

@@ -1,0 +1,41 @@
+{
+  "account_id": "SLS-005",
+  "company_name": "Summit Legal Services",
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "1:00 PM",
+    "end": "2:00 PM",
+    "timezone": "US/Central"
+  },
+  "office_address": "200 West Madison Street, Suite 1500, Chicago, Illinois",
+  "services_supported": [
+    "Adoption",
+    "Child Support",
+    "Custody",
+    "Divorce",
+    "Estate Planning"
+  ],
+  "emergency_definition": [
+    "Child Safety",
+    "Custody Emergency",
+    "Protective Order"
+  ],
+  "emergency_routing_rules": {
+    "on_call_contact": "Linda",
+    "callback_window": "two hours"
+  },
+  "non_emergency_routing_rules": {
+    "intake_coordinator": "Maria"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "integration_constraints": [
+    "Uses Clio — do not book directly"
+  ],
+  "after_hours_flow_summary": "Collect the caller's name, phone, and a brief summary of the situation. Then try to transfer to Linda's cell. If she doesn't pick up, assure the caller that we've relayed the message and she'll call back within two hours. If it's a genuine danger situation, also advise them to call 911. Take a message. Name, phone, whether they're a new or existing client, and what it's regarding. We'll follow up within one business day.",
+  "office_hours_flow_summary": "Route calls to the front desk during business hours.",
+  "questions_or_unknowns": [],
+  "notes": "I think that covers the basics. We'll probably have more details around how Maria does intake during the onboarding call."
+}

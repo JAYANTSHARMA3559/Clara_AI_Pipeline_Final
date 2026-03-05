@@ -1,0 +1,13 @@
+{
+  "agent_name": "Ben's Electric Solutions Virtual Receptionist",
+  "voice_style": "professional, warm, and empathetic",
+  "variables": {
+    "timezone": "MST",
+    "business_hours": "Monday through Friday 8:00 AM - 4:00 PM",
+    "address": "Calgary, Alberta, Canada",
+    "account_id": "BES-006"
+  },
+  "transfer_protocol": "SIP REFER",
+  "fallback_protocol": "voicemail_then_callback",
+  "version": "v2"
+}

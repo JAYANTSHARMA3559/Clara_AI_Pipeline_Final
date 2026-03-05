@@ -1,0 +1,39 @@
+Sales Rep: Hey, thanks for taking the time to chat with us today. I'm Alex from Clara AI. Could you start by telling me a bit about your business?
+
+Client: Sure, yeah. I'm Mike, I run Green Valley Plumbing. We're a residential plumbing company based out here in Austin, Texas. Been around for about twelve years now.
+
+Sales Rep: That's great, twelve years — you've definitely built something solid. So what kind of services do you guys typically handle?
+
+Client: Mostly your bread and butter stuff — leak repairs, drain cleaning, water heater installs and repairs, toilet and faucet replacements. We also do some re-piping jobs but those are less common.
+
+Sales Rep: Got it. And when are you guys typically open for business?
+
+Client: We're open Monday through Friday. The office opens at eight in the morning and we close up at five. But we do have an on-call guy for emergencies after hours.
+
+Sales Rep: Perfect. And what do you consider an emergency? Like, what kind of calls would you want handled differently after hours?
+
+Client: Anything where water is actively going somewhere it shouldn't. So, burst pipes, major leaks, sewer backups — stuff like that. If someone's toilet is running or they want to schedule a faucet install, that can wait till morning.
+
+Sales Rep: Makes total sense. So for those emergencies, what would you want the process to look like?
+
+Client: Ideally, the agent collects their name and phone number and the address where the issue is, then tries to patch them through to our on-call technician. His name's Dave. If Dave doesn't pick up, just let the caller know we got their info and someone will call them back within thirty minutes.
+
+Sales Rep: And for non-emergency calls during business hours?
+
+Client: Most of those should go to our front desk. Sarah handles scheduling and she's pretty much available all day during office hours. If she doesn't answer, take a message and we'll call back.
+
+Sales Rep: What about after hours non-emergency calls?
+
+Client: Just take a message. Name, number, what they need, and let them know we'll reach out first thing in the morning.
+
+Sales Rep: Do you have any specific tools or systems that the AI needs to work with or around?
+
+Client: We use ServiceTitan for scheduling and dispatch. I don't think you'd need to integrate with it directly, but the agent should know not to promise any specific appointment times since all of that goes through Sarah and ServiceTitan.
+
+Sales Rep: Good to know. Anything else you think would be helpful for us to understand?
+
+Client: Not off the top of my head. Oh — our office address is 4210 South Lamar Boulevard, Suite 108, Austin, Texas. In case callers ask for directions or something.
+
+Sales Rep: Perfect, that's really helpful. We'll put together a draft of what the AI agent would look like for you and follow up soon. Thanks, Mike.
+
+Client: Sounds good, thanks Alex.

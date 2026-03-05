@@ -1,0 +1,41 @@
+Onboarding Rep: Hi Dr. Nair, this is Jordan again from Clara AI. Ready to finalize everything today?
+
+Client: Hi Jordan, yes, let's get into it.
+
+Onboarding Rep: So from our demo call, we had your hours as Monday through Thursday eight thirty to five, and Fridays eight thirty to one. Still the same?
+
+Client: Yes, those are correct. One update though — we're going to start opening on the first Saturday of each month from nine to two PM. That's for our special community dental day. Free cleanings for kids.
+
+Onboarding Rep: That's wonderful. We'll note that as a special scheduling note. Now, services — cleanings, fillings, crowns, whitening, veneers, Invisalign. Anything to add or remove?
+
+Client: We actually just started offering dental implants. So add that to the list. Still no oral surgery though.
+
+Onboarding Rep: Got it. Dental implants added. For emergencies — knocked-out tooth, severe pain, broken crown. Anything else qualify as an emergency?
+
+Client: Add uncontrolled bleeding after a procedure. That should be treated as emergent.
+
+Onboarding Rep: Noted. Dr. Ramirez still covering after-hours emergencies?
+
+Client: Yes, but we changed the callback window. Instead of one hour, we want to say within 30 minutes. He's committed to faster response times.
+
+Onboarding Rep: Great, I'll update that. During business hours — Tanya for scheduling, Lisa for billing. Any changes?
+
+Client: Tanya's role is the same but we also want the agent to ask new patients if they have insurance before transferring. It helps Tanya be prepared. Existing patients can just be transferred directly.
+
+Onboarding Rep: Smart workflow. After-hours non-emergency — take a message as before?
+
+Client: Yes, same process.
+
+Onboarding Rep: Dentrix still your system?
+
+Client: Yes, Dentrix. No direct booking through the AI.
+
+Onboarding Rep: And the office address — 7855 Convoy Court, Suite 200?
+
+Client: Correct. Oh, one more thing — we now have a Spanish language option. If a caller speaks Spanish, we'd want the agent to know that Tanya is bilingual and can help them.
+
+Onboarding Rep: That's a really nice touch. We'll include that. Anything else?
+
+Client: I think we're all set. Looking forward to going live.
+
+Onboarding Rep: Same here. We'll send the finalized v2 spec shortly. Thanks, Dr. Nair.

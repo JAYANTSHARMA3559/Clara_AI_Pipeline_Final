@@ -1,0 +1,5 @@
+Speaker 1: Hi Ben, welcome to your onboarding call. Let's finalize your settings.
+Speaker 3: Hey! So I want to add "Pool Wiring" and "Panel Upgrades" to my supported services. Also, business hours will change. Keep it 8am to 4pm instead of 5pm. Timezone is Mountain Standard Time (MST).
+Speaker 1: Got it. Any changes to emergency protocols?
+Speaker 3: Yeah, let's change the emergency contact to my new operations manager, Greg. And change transfer timeout to 30 seconds.
+Speaker 1: Perfect. That's all we need!

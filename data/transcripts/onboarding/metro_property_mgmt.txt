@@ -1,0 +1,47 @@
+Onboarding Rep: Hey Karen, this is Sam from Clara AI again. Ready to finalize the agent setup today?
+
+Client: Hey Sam, yeah let's go through it.
+
+Onboarding Rep: So your hours — Monday through Friday, nine to five, Mountain time. Correct?
+
+Client: Slight change. We moved our hours to eight thirty to five thirty. We found tenants were calling right at eight and nobody was picking up, so we shifted earlier.
+
+Onboarding Rep: Makes sense. Eight thirty to five thirty Mountain time. Emergency definitions — flooding, gas leaks, no heat in winter, electrical issues, fire alarms. Anything new?
+
+Client: Add broken locks or security issues. If a tenant says their door won't lock or a window is broken, that's a safety concern and should be treated as urgent.
+
+Onboarding Rep: Absolutely. Jorge still on call for after-hours emergencies?
+
+Client: Yes, Jorge is still the guy. But we now want the AI to also collect photos if possible. I know that might be tricky over the phone, but at minimum, the agent should ask the caller to text photos of the issue to our maintenance number, which is 720-555-0342.
+
+Onboarding Rep: We can definitely instruct the agent to mention that. Transfer timeout?
+
+Client: Forty-five seconds, then take a message.
+
+Onboarding Rep: During business hours — maintenance calls to maintenance line, lease and payment questions to Rachel?
+
+Client: Yes, same setup. Oh, but we also have a new leasing agent, Derek. If someone is calling about an available unit or wants to schedule a tour, route them to Derek.
+
+Onboarding Rep: Got it. So three routing paths during business hours: maintenance, admin (Rachel), new leasing inquiries (Derek). How about asking which property they're calling about — you mentioned Lakeview, Pine Ridge, and Elmwood Terrace?
+
+Client: Yes, definitely keep that. It really helps us triage.
+
+Onboarding Rep: After-hours non-emergency messages — same format?
+
+Client: Same, but also ask them to mention their unit number. We had a few messages last month where we didn't know which unit the person was in.
+
+Onboarding Rep: Good catch. Buildium still in play?
+
+Client: Yep. No changes there.
+
+Onboarding Rep: Office address still 1100 Champa Street, Suite 450?
+
+Client: Correct.
+
+Onboarding Rep: Anything else?
+
+Client: Yeah — for the greeting, I want it to say "Thank you for calling Metro Property Management. Are you calling about an existing maintenance issue, a leasing inquiry, or something else?" That way we can route faster.
+
+Onboarding Rep: Love that structured approach. We'll build that in. I think we've got everything, Karen.
+
+Client: Great, thanks Sam.

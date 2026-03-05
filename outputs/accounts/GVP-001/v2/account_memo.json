@@ -1,0 +1,46 @@
+{
+  "notes": "Yeah, same address — 4210 South Lamar Boulevard, Suite 108, Austin TX. Oh, and mention that parking is available in the back of the building. People always ask. | One thing — for the greeting, I want it to sound friendly but professional. Something like \"Thank you for calling Green Valley Plumbing, how can I help you today?\" Not robotic.",
+  "office_address": "4210 South Lamar Boulevard, Suite 108, Austin TX",
+  "integration_constraints": [
+    "Uses ServiceTitan — do not book directly"
+  ],
+  "after_hours_flow_summary": "Yes. Name, phone, issue. We call back next business day. But also ask them their preferred callback time if possible.",
+  "call_transfer_rules": {
+    "timeout_seconds": 60,
+    "method": "warm_transfer"
+  },
+  "questions_or_unknowns": [],
+  "account_id": "GVP-001",
+  "emergency_definition": [
+    "Burst Pipe",
+    "Major Leak",
+    "Sewer Backup",
+    "Hot Water Heater Failure",
+    "No Hot Water"
+  ],
+  "services_supported": [
+    "Cleaning",
+    "Drain Cleaning",
+    "Faucet Replacement",
+    "Leak Repair",
+    "Re-Piping",
+    "Water Heater"
+  ],
+  "office_hours_flow_summary": "Yes, Sarah's still at the front desk. But we hired a second person, Amanda, who helps with overflow. So if Sarah doesn't answer after 30 seconds, try Amanda.",
+  "emergency_routing_rules": {
+    "on_call_contact": "Dave",
+    "callback_window": "thirty minutes",
+    "transfer_timeout_seconds": 30
+  },
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "8:00 AM",
+    "end": "5:00 PM",
+    "timezone": "US/Central"
+  },
+  "non_emergency_routing_rules": {
+    "scheduling": "Still",
+    "front_desk": "Still"
+  },
+  "company_name": "Green Valley Plumbing"
+}

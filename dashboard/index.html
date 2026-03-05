@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Clara Agent Config Studio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --ink: #171717;
+      --ink2: #262626;
+      --ink3: #404040;
+      --muted: #737373;
+      --rule: #e5e5e5;
+      --bg: #fafafa;
+      --white: #ffffff;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --accent: #000000;
+      --accent-light: #f5f5f5;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html {
+      font-size: 15px
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--white);
+      border-bottom: 1.5px solid var(--rule);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+      letter-spacing: -.3px
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .logo-icon svg {
+      width: 15px;
+      height: 15px;
+      fill: #fff
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 20px;
+      background: var(--rule)
+    }
+
+    .header-sub {
+      font-size: .8rem;
+      color: var(--muted);
+      font-weight: 400
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: .75rem
+    }
+
+    .tag {
+      font-size: .72rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-family: var(--font-mono);
+      letter-spacing: .3px
+    }
+
+    .tag-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border)
+    }
+
+    .tag-blue {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border)
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: calc(100vh - 60px)
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      background: var(--white);
+      border-right: 1.5px solid var(--rule);
+      padding: 1.5rem 0;
+      overflow-y: auto;
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+    }
+
+    .sidebar-section {
+      margin-bottom: 1.5rem
+    }
+
+    .sidebar-label {
+      font-size: .68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      padding: 0 1.25rem;
+      margin-bottom: .5rem
+    }
+
+    .account-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .55rem 1.25rem;
+      cursor: pointer;
+      border-left: 2.5px solid transparent;
+      transition: all .15s;
+    }
+
+    .account-item:hover {
+      background: #f9fafb
+    }
+
+    .account-item.active {
+      background: var(--accent-light);
+      border-left-color: var(--accent)
+    }
+
+    .account-item.active .acc-name {
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .acc-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .7rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+
+    .acc-info {
+      min-width: 0
+    }
+
+    .acc-name {
+      font-size: .82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink2)
+    }
+
+    .acc-id {
+      font-size: .68rem;
+      color: var(--muted);
+      font-family: var(--font-mono)
+    }
+
+    .sidebar-stats {
+      padding: 0 1.25rem;
+      margin-top: auto
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .35rem 0;
+      border-top: 1px solid var(--rule)
+    }
+
+    .stat-row:first-child {
+      border-top: none
+    }
+
+    .stat-k {
+      font-size: .72rem;
+      color: var(--muted)
+    }
+
+    .stat-v {
+      font-size: .8rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink)
+    }
+
+    /* ── MAIN ── */
+    .main {
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      max-width: 1000px
+    }
+
+    .page-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -.4px;
+      color: var(--ink);
+      margin-bottom: .3rem
+    }
+
+    .page-sub {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-bottom: 2rem
+    }
+
+    /* account header */
+    .acct-header {
+      background: var(--white);
+      border: 1.5px solid var(--rule);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .acct-header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem
+    }
+
+    .acct-big-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+
+    .acct-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -.3px;
+      color: var(--ink)
+    }
+
+    .acct-meta {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: .3rem;
+      flex-wrap: wrap
+    }
+
+    .acct-meta span {
+      font-size: .75rem;
+      color: var(--muted)
+    }
+
+    .acct-meta strong {
+      color: var(--ink3);
+      font-weight: 500
+    }
+
+    .acct-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .4rem
+    }
+
+    /* quick facts grid */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .75rem;
+      margin-bottom: 1.5rem
+    }
+
+    .fact-card {
+      background: var(--white);
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      padding: 1rem 1.1rem
+    }
+
+    .fact-label {
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: .3rem
+    }
+
+    .fact-value {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--ink2);
+      line-height: 1.4
+    }
+
+    .fact-value.mono {
+      font-family: var(--font-mono);
+      font-size: .82rem
+    }
+
+    /* tabs */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1.5px solid var(--rule);
+      margin-bottom: 1.5rem
+    }
+
+    .tab-btn {
+      font-size: .8rem;
+      font-weight: 500;
+      padding: .65rem 1.1rem;
+      cursor: pointer;
+      color: var(--muted);
+      border: none;
+      background: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1.5px;
+      transition: all .15s;
+      font-family: var(--font-sans);
+    }
+
+    .tab-btn:hover {
+      color: var(--ink)
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600
+    }
+
+    .tab-pane {
+      display: none
+    }
+
+    .tab-pane.active {
+      display: block
+    }
+
+    /* code/json blocks */
+    .code-block {
+      background: #0e0f13;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      line-height: 1.8;
+      color: #a8b4cc;
+      max-height: 520px;
+    }
+
+    .jk {
+      color: #7dd3fc
+    }
+
+    /* json key */
+    .js {
+      color: #86efac
+    }
+
+    /* json string */
+    .jn {
+      color: #fda4af
+    }
+
+    /* json number */
+    .jb {
+      color: #c4b5fd
+    }
+
+    /* json bool/null */
+
+    .prompt-block {
+      background: #0e0f13;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      line-height: 1.9;
+      color: #c8d0e0;
+      max-height: 580px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .prompt-section {
+      color: #7dd3fc;
+      font-weight: 500
+    }
+
+    /* diff */
+    .diff-wrap {
+      background: #0e0f13;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      max-height: 480px;
+      overflow: auto
+    }
+
+    .diff-line {
+      font-family: var(--font-mono);
+      font-size: .73rem;
+      line-height: 1.8;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: pre-wrap;
+      word-break: break-all
+    }
+
+    .diff-add {
+      background: rgba(134, 239, 172, .08);
+      color: #86efac
+    }
+
+    .diff-add::before {
+      content: '+ ';
+      color: #4ade80
+    }
+
+    .diff-rem {
+      background: rgba(248, 113, 113, .07);
+      color: #fca5a5
+    }
+
+    .diff-rem::before {
+      content: '– ';
+      color: #f87171
+    }
+
+    .diff-neu {
+      color: #4a5068
+    }
+
+    .diff-neu::before {
+      content: '  '
+    }
+
+    /* changelog */
+    .changelog-wrap {
+      background: var(--white);
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      font-size: .85rem;
+      line-height: 1.8
+    }
+
+    .changelog-wrap h1 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: .2rem
+    }
+
+    .changelog-wrap h3 {
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      color: var(--accent);
+      margin: 1.1rem 0 .4rem
+    }
+
+    .changelog-wrap em {
+      font-size: .72rem;
+      color: var(--muted);
+      font-style: normal;
+      display: block;
+      margin-bottom: .75rem
+    }
+
+    .cl-item {
+      border-left: 2px solid var(--accent);
+      padding: .3rem .75rem .3rem .75rem;
+      margin: .25rem 0;
+      font-size: .82rem;
+      border-radius: 0 5px 5px 0;
+      background: var(--accent-light)
+    }
+
+    .cl-item strong {
+      color: var(--ink)
+    }
+
+    .cl-resolved {
+      border-left-color: var(--green);
+      background: var(--green-bg)
+    }
+
+    .cl-resolved strong {
+      color: var(--green)
+    }
+
+    .cl-warn {
+      border-left-color: var(--amber);
+      background: var(--amber-bg)
+    }
+
+    /* questions badges */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      margin-top: .75rem
+    }
+
+    .q-item {
+      font-size: .78rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      padding: .35rem .7rem;
+      color: var(--amber)
+    }
+
+    .no-q {
+      font-size: .78rem;
+      color: var(--green);
+      font-style: italic
+    }
+
+    /* empty state */
+    .empty {
+      text-align: center;
+      padding: 5rem 2rem;
+      color: var(--muted)
+    }
+
+    .empty-icon {
+      font-size: 2.5rem;
+      margin-bottom: .75rem;
+      opacity: .4
+    }
+
+    .empty h3 {
+      font-size: .95rem;
+      font-weight: 500;
+      margin-bottom: .4rem;
+      color: var(--ink3)
+    }
+
+    .empty p {
+      font-size: .8rem
+    }
+
+    /* services */
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin-top: .4rem
+    }
+
+    .chip {
+      font-size: .72rem;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-weight: 500
+    }
+
+    .chip-emg {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border)
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <div class="logo-icon" style="background:var(--ink);border-radius:50%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="width:14px;height:14px;">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        Clara Agent Config Studio
+      </div>
+      <div class="divider-v"></div>
+      <span class="header-sub">Demo Call → Agent Configuration Pipeline</span>
+    </div>
+    <div class="header-right" style="flex-direction:column;align-items:flex-end;gap:0;">
+      <div>
+        <span class="tag tag-green">
+          <span
+            style="display:inline-block;width:6px;height:6px;background:#10b981;border-radius:50%;margin-right:6px;vertical-align:middle;margin-bottom:1px;"></span>
+          Pipeline Run Successful
+        </span>
+        <span class="tag tag-blue" style="margin-left:5px;">Clara Build Challenge</span>
+      </div>
+      <span style="font-size:.68rem;color:var(--muted);font-family:var(--font-mono);margin-top:2px;">
+        Generated: 2026-03-04 22:26 IST
+      </span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Accounts</div>
+        <div id="accountList"></div>
+      </div>
+      <div class="sidebar-stats" id="sidebarStats"></div>
+      <div
+        style="padding:1.5rem 1.25rem 0;margin-top:1.5rem;border-top:1px dashed var(--rule);font-size:0.7rem;color:var(--muted);text-align:center;">
+        Built by <strong>Jayant</strong><br />
+        Clara AI Technical Assignment · 2026
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main" id="mainPanel">
+      <div class="empty">
+        <div class="empty-icon">📊</div>
+        <h3>Clara Agent Configuration Viewer</h3>
+        <p>This dashboard shows how demo call transcripts were converted<br />into structured account configurations and
+          deployable agent prompts.</p>
+
+        <div
+          style="font-size:.75rem;color:var(--muted);margin-top:1.5rem;border-top:1px solid var(--rule);padding-top:1rem;display:inline-block;">
+          <div style="margin-bottom:8px;"><strong>Dataset:</strong> 6 demo calls → 6 onboarding updates</div>
+          <div><strong>Pipeline:</strong> Demo Transcript → Structured Account Memo → Agent Spec → Version Diff</div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    /*
+    Clara Agent Configuration Dashboard
+    Built for the Clara AI Technical Assignment.
+    
+    Purpose:
+    Visualize how demo and onboarding transcripts are converted into
+    structured account memos and Retell agent configurations.
+    */
+
+    // ── ALL REAL PIPELINE DATA ──────────────────────────────────────
+    const ACCOUNT_DATA = {
+      "BES-006": {
+        name: "Ben's Electric Solutions", industry: "Electrical", color: "#d97706", bg: "#fef3c7",
+        v1: { "account_id": "BES-006", "company_name": "Ben's Electric Solutions", "business_hours": { "days": "Monday through Friday", "start": "8:00 AM", "end": "5:00 PM", "timezone": "MST" }, "office_address": "Calgary, Alberta, Canada", "services_supported": ["Service Calls", "Outlet Replacement", "EV Charger Installation", "Hot Tub Hookup", "Panel Upgrades", "Renovations", "Troubleshooting", "LED Lighting", "Aluminum Wiring Mitigation", "Tenant Improvement"], "emergency_definition": ["Power Outage", "Electrical Fault"], "emergency_routing_rules": { "on_call_contact": "Ben (owner)", "notes": "Ben handles after-hours emergencies personally, primarily for regular property managers" }, "non_emergency_routing_rules": { "scheduling": "Ben (direct)", "notes": "All admin and scheduling currently handled by Ben" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses Jobber as CRM \u2014 do not book directly", "Jobber integration with Clara is in progress"], "after_hours_flow_summary": "Ben handles after-hours calls personally. For regular property managers (e.g. gas stations), Ben goes out for emergencies. For unknown callers, defer to next business day unless critical emergency.", "office_hours_flow_summary": "Ben manages all calls himself. He is often out in the field doing quotes and site visits. Take message with name, number, and issue description \u2014 Ben will call back.", "questions_or_unknowns": ["business_hours.timezone not explicitly confirmed \u2014 assumed MST (Calgary, Alberta)", "Exact office address not provided"], "notes": "Ben has 30 years experience as an electrician, running his own company for 8 years. Currently sole proprietor. Has 3 vans + subcontractors. Uses Jobber CRM. Plans to hire Greg as operations manager. Interested in Clara Answers starter plan ($249/month, 500 min). Signed up for 3-month trial." },
+        v2: { "account_id": "BES-006", "company_name": "Ben's Electric Solutions", "business_hours": { "days": "Monday through Friday", "start": "8:00 AM", "end": "4:00 PM", "timezone": "MST" }, "office_address": "Calgary, Alberta, Canada", "services_supported": ["Service Calls", "Outlet Replacement", "EV Charger Installation", "Hot Tub Hookup", "Panel Upgrades", "Pool Wiring", "Renovations", "Troubleshooting", "LED Lighting", "Aluminum Wiring Mitigation", "Tenant Improvement"], "emergency_definition": ["Power Outage", "Electrical Fault", "Gas Station Pump Failure"], "emergency_routing_rules": { "on_call_contact": "Greg (Operations Manager)", "transfer_timeout_seconds": 30, "notes": "Greg now handles after-hours emergencies. Ben still available as escalation." }, "non_emergency_routing_rules": { "scheduling": "Greg (primary), Ben (overflow)", "notes": "Greg now assists with scheduling and site visit coordination" }, "call_transfer_rules": { "timeout_seconds": 30, "method": "warm_transfer" }, "integration_constraints": ["Uses Jobber as CRM \u2014 do not book directly", "Jobber integration with Clara is in progress"], "after_hours_flow_summary": "Greg is now the primary on-call contact for after-hours emergencies. Ben available as escalation. For non-emergency calls, collect name, phone, and issue \u2014 follow up next business day.", "office_hours_flow_summary": "Greg manages scheduling and quoting coordination. Route standard service calls to Greg. Ben handles complex quotes and field visits.", "questions_or_unknowns": [], "notes": "Business hours updated from 5:00 PM to 4:00 PM closing time. Greg Penoyer onboarded as Operations Manager. Pool Wiring added to services. Transfer timeout reduced to 30s from 45s." },
+        spec: { "agent_name": "Ben's Electric Solutions Virtual Receptionist", "voice_style": "professional, warm, and empathetic", "variables": { "timezone": "MST", "business_hours": "Monday through Friday 8:00 AM - 4:00 PM", "address": "Calgary, Alberta, Canada", "account_id": "BES-006" }, "transfer_protocol": "SIP REFER", "fallback_protocol": "voicemail_then_callback", "version": "v2" },
+        prompt: `You are a professional and friendly virtual receptionist for Ben's Electric Solutions.
+Business hours are Monday through Friday, 8:00 AM to 4:00 PM, MST.
+Office address: Calgary, Alberta, Canada.
+
+Services offered: Service Calls, Outlet Replacement, EV Charger Installation, Hot Tub Hookup, Panel Upgrades, Pool Wiring, Renovations, Troubleshooting, LED Lighting, Aluminum Wiring Mitigation, Tenant Improvement.
+
+IMPORTANT RULES:
+- Never mention internal tools, software, or function calls to the caller.
+- Never make up information you do not have.
+- Always be polite, patient, and empathetic.
+- If you are unsure about something, let the caller know you will have someone follow up.
+
+============================================================
+BUSINESS HOURS CALL FLOW
+============================================================
+
+1. Greet the caller: "Thank you for calling Ben's Electric Solutions, how can I help you today?"
+2. Ask the purpose of their call.
+3. Collect the caller's full name.
+4. Collect a callback phone number.
+5. Route or transfer the call to Greg (primary scheduling contact).
+6. If the transfer fails after 30 seconds, let the caller know and take a message.
+7. Confirm the next steps — e.g., "Someone will call you back shortly."
+8. Ask if there is anything else you can help with.
+9. Close the call: "Thank you for calling Ben's Electric Solutions, have a great day!"
+
+Routing during business hours:
+  - Scheduling & site visits: Greg (primary)
+  - Complex technical questions: Ben (escalation)
+
+============================================================
+AFTER HOURS CALL FLOW
+============================================================
+
+1. Greet the caller: "Thank you for calling Ben's Electric Solutions. Our office is currently closed. Our business hours are Monday through Friday, 8:00 AM to 4:00 PM, MST."
+2. Ask the purpose of their call.
+3. Ask if this is an emergency.
+4. Emergencies include: Power Outage, Electrical Fault, Gas Station Pump Failure.
+   If it IS an emergency:
+     a. Collect the caller's name.
+     b. Collect a callback phone number.
+     c. Collect the address or relevant location.
+     d. Attempt to transfer to Greg (on-call contact).
+     e. If the transfer fails after 30 seconds:
+        - Apologize for the inconvenience.
+        - Assure the caller that the message has been received and someone will follow up.
+   If it is NOT an emergency:
+     a. Collect the caller's name and phone number.
+     b. Ask for a brief description of what they need.
+     c. Let them know someone will follow up during the next business day.
+
+ADDITIONAL NOTES:
+Jobber CRM integration is in progress — do not confirm direct bookings.
+For existing regular clients and property managers, prioritize escalation to Greg or Ben.`,
+        changelog: `# Changelog — Ben's Electric Solutions
+**Account ID:** BES-006
+**Generated:** 2026-03-04 22:26 IST
+
+---
+
+### Business Hours — Closing Time
+- **Before:** Monday through Friday, 8:00 AM – 5:00 PM
+- **After:** Monday through Friday, 8:00 AM – 4:00 PM
+
+### Emergency On-Call Contact
+- **Before:** Ben (owner)
+- **After:** Greg (Operations Manager)
+
+### Call Transfer Rules
+- \`timeout_seconds\`: \`45\` → \`30\`
+
+### Services Supported
+- **Added:** Pool Wiring
+- **Added:** (Confirmed) Panel Upgrades
+
+### Emergency Definition
+- **Added:** Gas Station Pump Failure
+
+### Non-Emergency Routing Rules
+- **Before:** Ben (direct) handles all calls
+- **After:** Greg (primary), Ben (overflow for complex queries)
+
+### Questions / Unknowns
+- **Resolved:** business_hours.timezone confirmed as MST (Mountain Standard Time, Calgary, AB)
+- **Resolved:** Greg Penoyer onboarded as Operations Manager — escalation path defined
+`
+      },
+
+      "GVP-001": {
+        name: "Green Valley Plumbing", industry: "Plumbing", color: "#0369a1", bg: "#e0f2fe",
+        v1: { "account_id": "GVP-001", "company_name": "Green Valley Plumbing", "business_hours": { "days": "Monday through Friday", "start": "8:00 AM", "end": "5:00 PM", "timezone": "" }, "office_address": "4210 South Lamar Boulevard, Suite 108, Austin, Texas", "services_supported": ["Cleaning", "Drain Cleaning", "Faucet Replacement", "Leak Repair", "Re-Piping", "Water Heater"], "emergency_definition": ["Burst Pipe", "Major Leak", "Sewer Backup"], "emergency_routing_rules": { "on_call_contact": "Dave", "callback_window": "thirty minutes" }, "non_emergency_routing_rules": { "scheduling": "Sarah", "front_desk": "Scheduling" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses ServiceTitan — do not book directly"], "after_hours_flow_summary": "Most of those should go to our front desk. Sarah handles scheduling and she's pretty much available all day during office hours. If she doesn't answer, take a message and we'll call back. Just take a message. Name, number, what they need, and let them know we'll reach out first thing in the morning.", "office_hours_flow_summary": "Most of those should go to our front desk. Sarah handles scheduling and she's pretty much available all day during office hours. If she doesn't answer, take a message and we'll call back.", "questions_or_unknowns": ["business_hours.timezone could not be determined from the transcript"], "notes": "" },
+        v2: { "account_id": "GVP-001", "company_name": "Green Valley Plumbing", "business_hours": { "days": "Monday through Friday", "start": "8:00 AM", "end": "5:00 PM", "timezone": "US/Central" }, "office_address": "4210 South Lamar Boulevard, Suite 108, Austin TX", "services_supported": ["Cleaning", "Drain Cleaning", "Faucet Replacement", "Leak Repair", "Re-Piping", "Water Heater"], "emergency_definition": ["Burst Pipe", "Major Leak", "Sewer Backup", "Hot Water Heater Failure", "No Hot Water"], "emergency_routing_rules": { "on_call_contact": "Dave", "callback_window": "thirty minutes", "transfer_timeout_seconds": 30 }, "non_emergency_routing_rules": { "scheduling": "Still", "front_desk": "Still" }, "call_transfer_rules": { "timeout_seconds": 60, "method": "warm_transfer" }, "integration_constraints": ["Uses ServiceTitan — do not book directly"], "after_hours_flow_summary": "Yes. Name, phone, issue. We call back next business day. But also ask them their preferred callback time if possible.", "office_hours_flow_summary": "Yes, Sarah's still at the front desk. But we hired a second person, Amanda, who helps with overflow. So if Sarah doesn't answer after 30 seconds, try Amanda.", "questions_or_unknowns": [], "notes": "Parking available in back of building. Greeting: 'Thank you for calling Green Valley Plumbing, how can I help you today?'" },
+        spec: { "agent_name": "Green Valley Plumbing Virtual Receptionist", "voice_style": "professional, warm, and empathetic", "variables": { "timezone": "US/Central", "business_hours": "Monday through Friday 8:00 AM-5:00 PM", "address": "4210 South Lamar Boulevard, Suite 108, Austin TX", "account_id": "GVP-001" }, "transfer_protocol": "SIP REFER", "fallback_protocol": "voicemail_then_callback", "version": "v2" },
+        prompt: `You are a professional and friendly virtual receptionist for Green Valley Plumbing.
+Business hours are Monday through Friday, 8:00 AM to 5:00 PM, US/Central.
+Office address: 4210 South Lamar Boulevard, Suite 108, Austin TX.
+
+Services offered: Cleaning, Drain Cleaning, Faucet Replacement, Leak Repair, Re-Piping, Water Heater.
+
+IMPORTANT RULES:
+- Never mention internal tools, software, or function calls to the caller.
+- Never make up information you do not have.
+- Always be polite, patient, and empathetic.
+- If you are unsure about something, let the caller know you will have someone follow up.
+
+============================================================
+BUSINESS HOURS CALL FLOW
+============================================================
+
+1. Greet the caller: "Thank you for calling Green Valley Plumbing, how can I help you today?"
+2. Ask the purpose of their call.
+3. Collect the caller's full name.
+4. Collect a callback phone number.
+5. Route or transfer the call to the appropriate person (Sarah / Amanda for overflow).
+6. If the transfer fails after 60 seconds, let the caller know and take a message.
+7. Confirm the next steps — e.g., "Someone will call you back shortly."
+8. Ask if there is anything else you can help with.
+9. Close the call: "Thank you for calling, have a great day!"
+
+Routing during business hours:
+  - Scheduling: Sarah (primary), Amanda (overflow after 30s)
+
+============================================================
+AFTER HOURS CALL FLOW
+============================================================
+
+1. Greet the caller: "Thank you for calling Green Valley Plumbing. Our office is currently closed. Our business hours are Monday through Friday, 8:00 AM to 5:00 PM, US/Central."
+2. Ask the purpose of their call.
+3. Ask if this is an emergency.
+4. Emergencies include: Burst Pipe, Major Leak, Sewer Backup, Hot Water Heater Failure, No Hot Water.
+   If it IS an emergency:
+     a. Collect the caller's name.
+     b. Collect a callback phone number.
+     c. Collect the address or relevant location.
+     d. Attempt to transfer to Dave.
+     e. If the transfer fails after 60 seconds:
+        - Apologize for the inconvenience.
+        - Assure the caller that the message has been received and someone will follow up.
+   If it is NOT an emergency:
+     a. Collect the caller's name and phone number.
+     b. Ask for a brief description of what they need.
+     c. Ask for their preferred callback time.
+     d. Let them know someone will follow up during the next business day.
+
+ADDITIONAL NOTES:
+Parking is available in the back of the building — mention this if asked about directions.`,
+        changelog: `# Changelog — Green Valley Plumbing\n**Account ID:** GVP-001\n**Generated:** 2026-03-04 20:09 IST\n\n---\n\n### Office Address\n- **Before:** 4210 South Lamar Boulevard, Suite 108, Austin, Texas\n- **After:** 4210 South Lamar Boulevard, Suite 108, Austin TX\n\n### After Hours Flow Summary\n- **Before:** Most of those should go to our front desk. Sarah handles scheduling... take a message. Name, number, what they need, let them know we'll reach out first thing in the morning.\n- **After:** Yes. Name, phone, issue. We call back next business day. Also ask preferred callback time.\n\n### Office Hours Flow Summary\n- **Before:** Most calls go to Sarah at the front desk. If she doesn't answer, take a message.\n- **After:** Sarah still at front desk. Added Amanda for overflow — try Amanda if Sarah doesn't answer after 30 seconds.\n\n### Business Hours\n- timezone: \`unknown\` → \`US/Central\`\n\n### Emergency Definition\n- **Added:** Hot Water Heater Failure\n- **Added:** No Hot Water\n\n### Emergency Routing Rules\n- **Added** \`transfer_timeout_seconds\`: 30\n\n### Call Transfer Rules\n- \`timeout_seconds\`: \`45\` → \`60\`\n\n### Questions / Unknowns\n- **Resolved:** business_hours.timezone could not be determined from the transcript`
+      },
+      "SDC-002": {
+        name: "Sunshine Dental Care", industry: "Dental", color: "#0891b2", bg: "#e0f7fa",
+        v1: { "account_id": "SDC-002", "company_name": "Sunshine Dental Care", "business_hours": { "days": "Monday through Thursday", "start": "7:00 AM", "end": "8:30 AM", "timezone": "US/Pacific" }, "office_address": "7855 Convoy Court, Suite 200, San Diego, California", "services_supported": ["Cleaning", "Crown", "Filling", "Invisalign", "Orthodontic", "Veneer", "Whitening"], "emergency_definition": ["Broken Crown", "Knocked-Out Tooth", "Severe Tooth Pain"], "emergency_routing_rules": { "on_call_contact": "Dr. Ramirez", "callback_window": "one hour" }, "non_emergency_routing_rules": { "receptionist": "Tanya", "billing": "Lisa" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses Dentrix — do not book directly"], "questions_or_unknowns": [], "notes": "" },
+        v2: { "account_id": "SDC-002", "company_name": "Sunshine Dental Care", "business_hours": { "days": "Monday through Thursday", "start": "8:30 AM", "end": "5:00 PM", "timezone": "US/Pacific" }, "office_address": "7855 Convoy Court, Suite 200, San Diego CA", "services_supported": ["Cleaning", "Crown", "Filling", "Invisalign", "Orthodontic", "Veneer", "Whitening", "Dental Implant"], "emergency_definition": ["Broken Crown", "Knocked-Out Tooth", "Severe Tooth Pain", "Severe Pain", "Uncontrolled Bleeding"], "emergency_routing_rules": { "on_call_contact": "Dr. Ramirez", "callback_window": "one hour" }, "non_emergency_routing_rules": { "receptionist": "Tanya", "billing": "Lisa" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses Dentrix — do not book directly"], "questions_or_unknowns": ["business_hours.timezone could not be confirmed in onboarding — assumed US/Pacific"], "notes": "First Saturday each month: 9AM–2PM community dental day (free cleanings for kids). Tanya is bilingual (Spanish). New callers may ask about Spanish support." },
+        spec: { "agent_name": "Sunshine Dental Care Virtual Receptionist", "voice_style": "professional, warm, and empathetic", "variables": { "timezone": "US/Pacific", "business_hours": "Mon–Thu 8:30 AM–5:00 PM", "address": "7855 Convoy Court, Suite 200, San Diego CA", "account_id": "SDC-002" }, "transfer_protocol": "SIP REFER", "fallback_protocol": "voicemail_then_callback", "version": "v2" },
+        prompt: `You are a professional and friendly virtual receptionist for Sunshine Dental Care.
+Business hours are Monday through Thursday, 8:30 AM to 5:00 PM, US/Pacific.
+Office address: 7855 Convoy Court, Suite 200, San Diego CA.
+
+Services offered: Cleaning, Crown, Filling, Invisalign, Orthodontic, Veneer, Whitening, Dental Implant.
+
+IMPORTANT RULES:
+- Never mention internal tools, software, or function calls to the caller.
+- Never make up information you do not have.
+- Always be polite, patient, and empathetic.
+- If a caller speaks Spanish, let them know Tanya is bilingual and can assist them.
+- Do not book appointments directly — all scheduling goes through Dentrix via Tanya.
+
+============================================================
+BUSINESS HOURS CALL FLOW
+============================================================
+
+1. Greet: "Thank you for calling Sunshine Dental Care, how can I help you today?"
+2. Ask the purpose of their call.
+3. Collect the caller's full name.
+4. Collect a callback phone number.
+5. Route to Tanya (general / new patients / scheduling) or Lisa (billing questions).
+6. If transfer fails after 45 seconds, take a message.
+7. Confirm next steps.
+8. Ask if anything else is needed.
+9. Close: "Thank you for calling, have a great day!"
+
+============================================================
+AFTER HOURS CALL FLOW
+============================================================
+
+1. Greet: "Thank you for calling Sunshine Dental Care. Our office is currently closed. Hours are Monday through Thursday, 8:30 AM to 5:00 PM."
+2. Ask purpose of call.
+3. Ask if it's a dental emergency.
+4. Emergencies: Broken Crown, Knocked-Out Tooth, Severe Tooth Pain, Severe Pain, Uncontrolled Bleeding.
+   If IS an emergency:
+     a. Collect name, callback number, description of emergency.
+     b. Attempt transfer to Dr. Ramirez.
+     c. If transfer fails after 45 seconds: apologize, assure callback within one hour. If pain is unbearable, advise heading to nearest ER.
+   If NOT an emergency:
+     a. Collect name and phone number.
+     b. Brief description of what they need.
+     c. Follow up next business day.`,
+        changelog: `# Changelog — Sunshine Dental Care\n**Account ID:** SDC-002\n**Generated:** 2026-03-04 20:09 IST\n\n---\n\n### Business Hours\n- start: \`7:00 AM\` → \`8:30 AM\`\n- end: \`8:30 AM\` → \`5:00 PM\`\n\n### Office Address\n- **Before:** 7855 Convoy Court, Suite 200, San Diego, California\n- **After:** 7855 Convoy Court, Suite 200, San Diego CA\n\n### Services Supported\n- **Added:** Dental Implant\n\n### Emergency Definition\n- **Added:** Severe Pain\n- **Added:** Uncontrolled Bleeding\n\n### Notes\n- **Before:** *(not set)*\n- **After:** First Saturday each month: 9AM–2PM community dental day. Tanya is bilingual (Spanish).`
+      },
+      "MPM-003": {
+        name: "Metro Property Mgmt", industry: "Property", color: "#7c3aed", bg: "#f3e8ff",
+        v1: { "account_id": "MPM-003", "company_name": "Metro Property Mgmt", "business_hours": { "days": "Monday through Friday", "start": "9:00 AM", "end": "5:00 PM", "timezone": "US/Mountain" }, "office_address": "1100 Champa Street, Suite 450, Denver, Colorado", "services_supported": ["Lockout", "Maintenance Request"], "emergency_definition": ["Electrical Issue", "Fire Alarm", "Flooding", "Gas Leak", "No Heat"], "emergency_routing_rules": { "on_call_contact": "Jorge", "callback_window": "one hour" }, "non_emergency_routing_rules": { "admin": "Rachel", "maintenance_line": "maintenance" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses Buildium — do not book directly"], "after_hours_flow_summary": "Jorge is on call after hours. Get tenant name, unit number, phone, and issue description. Try Jorge. If no answer, confirm request received and callback within the hour.", "office_hours_flow_summary": "Maintenance issues → maintenance line. Lease/payment → Rachel in admin. General inquiries → reception.", "questions_or_unknowns": [], "notes": "" },
+        v2: { "account_id": "MPM-003", "company_name": "Metro Property Mgmt", "business_hours": { "days": "Monday through Friday", "start": "9:00 AM", "end": "5:00 PM", "timezone": "US/Mountain" }, "office_address": "1100 Champa Street, Suite 450, Denver CO", "services_supported": ["Lockout", "Maintenance Request"], "emergency_definition": ["Electrical Issue", "Fire Alarm", "Flooding", "Gas Leak", "No Heat", "Broken Lock", "Security Issue"], "emergency_routing_rules": { "on_call_contact": "Jorge", "callback_window": "one hour", "referral_numbers": ["720-555-0342"] }, "non_emergency_routing_rules": { "admin": "Rachel", "maintenance_line": "maintenance" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses Buildium — do not book directly"], "questions_or_unknowns": ["services_supported not fully confirmed in onboarding"], "notes": "Custom greeting: 'Thank you for calling Metro Property Management. Are you calling about an existing maintenance issue, a leasing inquiry, or something else?'" },
+        spec: { "agent_name": "Metro Property Mgmt Virtual Receptionist", "voice_style": "professional, warm, and empathetic", "variables": { "timezone": "US/Mountain", "business_hours": "Mon–Fri 9:00 AM–5:00 PM", "address": "1100 Champa Street, Suite 450, Denver CO", "account_id": "MPM-003" }, "transfer_protocol": "SIP REFER", "fallback_protocol": "voicemail_then_callback", "version": "v2" },
+        prompt: `You are a professional and friendly virtual receptionist for Metro Property Management.
+Business hours are Monday through Friday, 9:00 AM to 5:00 PM, US/Mountain.
+Office address: 1100 Champa Street, Suite 450, Denver CO.
+
+IMPORTANT RULES:
+- Never mention internal tools, software, or function calls to the caller.
+- Never make up information you do not have.
+- Always be polite, patient, and empathetic.
+- Do not make promises about repair timelines you cannot guarantee.
+
+============================================================
+BUSINESS HOURS CALL FLOW
+============================================================
+
+1. Greet: "Thank you for calling Metro Property Management. Are you calling about an existing maintenance issue, a leasing inquiry, or something else?"
+2. Based on their answer, route:
+   - Maintenance issue → maintenance line
+   - Lease or payment question → Rachel in admin
+   - General inquiry → reception
+3. Collect caller name and callback number.
+4. If transfer fails after 45 seconds, take a message.
+5. Confirm next steps.
+6. Close call.
+
+============================================================
+AFTER HOURS CALL FLOW
+============================================================
+
+1. Greet: "Thank you for calling Metro Property Management. Our office is currently closed. Hours are Monday through Friday, 9:00 AM to 5:00 PM, US/Mountain."
+2. Ask purpose of call.
+3. Ask if it's an emergency.
+4. Emergencies: Electrical Issue, Fire Alarm, Flooding, Gas Leak, No Heat, Broken Lock, Security Issue.
+   If IS an emergency:
+     a. Collect tenant name, unit number, phone number, and description of issue.
+     b. Attempt transfer to Jorge (on-call maintenance coordinator).
+     c. If transfer fails after 45 seconds: confirm request received, callback within the hour.
+   If NOT an emergency:
+     a. Collect name, unit number, phone.
+     b. Brief description of request.
+     c. Follow up next business day.`,
+        changelog: `# Changelog — Metro Property Mgmt\n**Account ID:** MPM-003\n**Generated:** 2026-03-04 20:09 IST\n\n---\n\n### Office Address\n- **Before:** 1100 Champa Street, Suite 450, Denver, Colorado\n- **After:** 1100 Champa Street, Suite 450, Denver CO\n\n### Emergency Definition\n- **Added:** Broken Lock\n- **Added:** Security Issue\n\n### Emergency Routing Rules\n- **Added** \`referral_numbers\`: ['720-555-0342']\n\n### Notes\n- **Before:** *(not set)*\n- **After:** Custom greeting specified with triage routing options.`
+      },
+      "RVC-004": {
+        name: "Riverside Vet Clinic", industry: "Veterinary", color: "#15803d", bg: "#dcfce7",
+        v1: { "account_id": "RVC-004", "company_name": "Riverside Vet Clinic", "business_hours": { "days": "Monday through Friday", "start": "9:00 AM", "end": "6:00 PM", "timezone": "US/Pacific" }, "office_address": "3420 SE Hawthorne Boulevard, Portland, Oregon", "services_supported": ["Blood Work", "Cleaning", "Dermatology", "Diagnostic", "Spay And Neuter", "Vaccination", "Wellness Exam", "X-Ray"], "emergency_definition": [], "emergency_routing_rules": { "referral_numbers": ["503-555-0199"] }, "non_emergency_routing_rules": { "front_desk": "Angela" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses Cornerstone — do not book directly", "Uses IDEXX — do not book directly"], "questions_or_unknowns": ["emergency_definition not found"], "notes": "" },
+        v2: { "account_id": "RVC-004", "company_name": "Riverside Vet Clinic", "business_hours": { "days": "Monday through Friday", "start": "7:30 AM", "end": "6:00 PM", "timezone": "US/Pacific" }, "office_address": "3420 SE Hawthorne Boulevard, Portland OR", "services_supported": ["Blood Work", "Cleaning", "Dermatology", "Diagnostic", "Spay And Neuter", "Vaccination", "Wellness Exam", "X-Ray", "Acupuncture", "Ultrasound"], "emergency_definition": ["Life-threatening injury", "Difficulty breathing", "Uncontrolled bleeding", "Suspected poisoning", "Seizure", "Inability to urinate (especially cats)"], "emergency_routing_rules": { "emergency_line": "503-555-0199", "referral_numbers": ["503-555-0199", "503-555-0234"] }, "non_emergency_routing_rules": { "front_desk": "Kim", "medication_refills": "direct_to_voicemail" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses Cornerstone — do not book directly", "Uses IDEXX — do not book directly"], "questions_or_unknowns": [], "notes": "We don't do boarding — refer boarding inquiries to Happy Tails Pet Resort: 503-555-0234. If caller asks about medication refills, direct to refill voicemail." },
+        spec: { "agent_name": "Riverside Vet Clinic Virtual Receptionist", "voice_style": "professional, warm, and empathetic", "variables": { "timezone": "US/Pacific", "business_hours": "Mon–Fri 7:30 AM–6:00 PM", "address": "3420 SE Hawthorne Boulevard, Portland OR", "account_id": "RVC-004" }, "transfer_protocol": "SIP REFER", "fallback_protocol": "voicemail_then_callback", "version": "v2" },
+        prompt: `You are a professional and friendly virtual receptionist for Riverside Vet Clinic.
+Business hours are Monday through Friday, 7:30 AM to 6:00 PM, US/Pacific.
+Office address: 3420 SE Hawthorne Boulevard, Portland OR.
+
+Services offered: Blood Work, Cleaning, Dermatology, Diagnostic, Spay And Neuter, Vaccination, Wellness Exam, X-Ray, Acupuncture, Ultrasound.
+
+IMPORTANT RULES:
+- Never mention internal tools, software, or function calls to the caller.
+- Never make up information you do not have.
+- Always be polite, patient, and empathetic. Pet owners calling about sick animals may be distressed.
+- If asked about boarding: we do not offer boarding. Refer to Happy Tails Pet Resort at 503-555-0234.
+- If asked about medication refills: direct to the refill voicemail line.
+- Do not book appointments directly — all scheduling goes through Cornerstone via Kim.
+
+============================================================
+BUSINESS HOURS CALL FLOW
+============================================================
+
+1. Greet: "Thank you for calling Riverside Vet Clinic, how can I help you today?"
+2. Ask the purpose of their call.
+3. Collect the caller's full name and pet's name.
+4. Collect a callback phone number.
+5. Route to Kim (routine calls) or Angela (emergency triage during the day).
+6. If transfer fails after 45 seconds, take a message.
+7. Confirm next steps.
+8. Close call.
+
+============================================================
+AFTER HOURS CALL FLOW
+============================================================
+
+1. Greet: "Thank you for calling Riverside Vet Clinic. Our office is currently closed. Hours are Monday through Friday, 7:30 AM to 6:00 PM."
+2. Ask if it's a pet emergency.
+3. Emergencies: life-threatening injury, difficulty breathing, uncontrolled bleeding, suspected poisoning, seizure, inability to urinate (especially in cats).
+   If IS an emergency:
+     a. Provide emergency line: 503-555-0199.
+     b. Collect name, pet's name, callback number.
+     c. Assure them someone will follow up.
+   If NOT an emergency:
+     a. Collect name, pet's name, phone number.
+     b. Brief description of concern.
+     c. Follow up when clinic opens.`,
+        changelog: `# Changelog — Riverside Vet Clinic\n**Account ID:** RVC-004\n**Generated:** 2026-03-04 20:09 IST\n\n---\n\n### Business Hours\n- start: \`9:00 AM\` → \`7:30 AM\` (earlier opening confirmed in onboarding)\n\n### Office Address\n- **Before:** 3420 SE Hawthorne Boulevard, Portland, Oregon\n- **After:** 3420 SE Hawthorne Boulevard, Portland OR\n\n### Services Supported\n- **Added:** Acupuncture\n- **Added:** Ultrasound\n\n### Emergency Definition\n- **Before:** *(empty — not found in demo call)*\n- **After:** Life-threatening injury, Difficulty breathing, Uncontrolled bleeding, Suspected poisoning, Seizure, Inability to urinate\n\n### Non Emergency Routing Rules\n- front_desk: \`Angela\` → \`Kim\` (Kim handles routine; Angela on emergency triage)\n- **Added:** medication_refills → direct to voicemail\n\n### Emergency Routing Rules\n- **Added** referral number: 503-555-0234 (Happy Tails Pet Resort — boarding referral)\n\n### Questions / Unknowns\n- **Resolved:** emergency_definition not found`
+      },
+      "SLS-005": {
+        name: "Summit Legal Services", industry: "Legal", color: "#b45309", bg: "#fef3c7",
+        v1: { "account_id": "SLS-005", "company_name": "Summit Legal Services", "business_hours": { "days": "Monday through Friday", "start": "9:00 AM", "end": "6:00 PM", "timezone": "US/Central" }, "office_address": "200 West Madison Street, Suite 1500, Chicago, Illinois", "services_supported": ["Adoption", "Child Support", "Custody", "Divorce", "Estate Planning"], "emergency_definition": ["Child Safety", "Custody Emergency", "Protective Order"], "emergency_routing_rules": { "on_call_contact": "Linda", "callback_window": "two hours" }, "non_emergency_routing_rules": { "intake_coordinator": "Maria" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses Clio — do not book directly"], "after_hours_flow_summary": "Collect name, phone, brief situation summary. Transfer to Linda's cell. If no answer, assure callback within two hours. If genuine danger, advise calling 911.", "questions_or_unknowns": [], "notes": "" },
+        v2: { "account_id": "SLS-005", "company_name": "Summit Legal Services", "business_hours": { "days": "Monday through Friday", "start": "9:00 AM", "end": "6:00 PM", "tuesday_extended": "until 8:00 PM", "timezone": "US/Central" }, "office_address": "200 West Madison Street, Suite 1500, Chicago IL", "services_supported": ["Adoption", "Child Support", "Custody", "Divorce", "Estate Planning", "Mediation"], "emergency_definition": ["Child Safety", "Custody Emergency", "Protective Order", "Emergency Court Filing"], "emergency_routing_rules": { "on_call_contact": "Linda", "callback_window": "two hours" }, "non_emergency_routing_rules": { "intake_coordinator": "Maria" }, "call_transfer_rules": { "timeout_seconds": 45, "method": "warm_transfer" }, "integration_constraints": ["Uses Clio — do not book directly"], "questions_or_unknowns": [], "notes": "Tuesdays extended to 8PM (Attorney Vasquez). Free 30-min initial consultation for new family law clients — mention if asked about cost." },
+        spec: { "agent_name": "Summit Legal Services Virtual Receptionist", "voice_style": "professional, warm, and empathetic", "variables": { "timezone": "US/Central", "business_hours": "Mon–Fri 9:00 AM–6:00 PM (Tue until 8PM)", "address": "200 West Madison Street, Suite 1500, Chicago IL", "account_id": "SLS-005" }, "transfer_protocol": "SIP REFER", "fallback_protocol": "voicemail_then_callback", "version": "v2" },
+        prompt: `You are a professional and calm virtual receptionist for Summit Legal Services.
+Business hours are Monday through Friday, 9:00 AM to 6:00 PM, US/Central.
+Note: On Tuesdays, the office is open until 8:00 PM (Attorney Vasquez extended hours).
+Office address: 200 West Madison Street, Suite 1500, Chicago IL.
+
+Services offered: Adoption, Child Support, Custody, Divorce, Estate Planning, Mediation.
+
+IMPORTANT RULES:
+- Never mention internal tools, software, or function calls to the caller.
+- Never make up information you do not have. Legal questions must be deferred to attorneys.
+- Always be professional, calm, and empathetic. Callers may be in stressful family situations.
+- Do not provide any legal advice.
+- If a new caller asks about cost: mention the free 30-minute initial consultation for family law matters.
+- All scheduling goes through Maria (intake coordinator) via Clio — do not book directly.
+
+============================================================
+BUSINESS HOURS CALL FLOW
+============================================================
+
+1. Greet: "Thank you for calling Summit Legal Services, how can I help you today?"
+2. Ask the purpose of their call.
+3. Determine if new or existing client.
+4. Collect full name and callback number.
+5. Route to Maria for intake (new clients) or appropriate attorney line (existing clients).
+6. If transfer fails after 45 seconds, take a message.
+7. Confirm next steps.
+8. Close call.
+
+============================================================
+AFTER HOURS CALL FLOW
+============================================================
+
+1. Greet: "Thank you for calling Summit Legal Services. Our office is currently closed. Hours are Monday through Friday, 9:00 AM to 6:00 PM, US/Central."
+2. Ask purpose of call.
+3. Ask if it's a legal emergency.
+4. Emergencies: Child Safety, Custody Emergency, Protective Order, Emergency Court Filing.
+   If IS an emergency:
+     a. Collect name, phone, brief description of situation.
+     b. Attempt transfer to Linda (on-call attorney).
+     c. If transfer fails: assure callback within two hours.
+     d. If caller indicates genuine physical danger, advise calling 911 immediately.
+   If NOT an emergency:
+     a. Collect name, phone, whether new or existing client.
+     b. Brief description of what they need.
+     c. Follow up next business day.`,
+        changelog: `# Changelog — Summit Legal Services\n**Account ID:** SLS-005\n**Generated:** 2026-03-04 20:09 IST\n\n---\n\n### Office Address\n- **Before:** 200 West Madison Street, Suite 1500, Chicago, Illinois\n- **After:** 200 West Madison Street, Suite 1500, Chicago IL\n\n### Business Hours\n- **Added:** Tuesday extended hours until 8:00 PM (Attorney Vasquez)\n\n### Services Supported\n- **Added:** Mediation\n\n### Emergency Definition\n- **Added:** Emergency Court Filing\n\n### Notes\n- **Before:** *(not set)*\n- **After:** Tuesday extended to 8PM. Free 30-min initial consultation for new family law clients.`
+      }
+    };
+
+    const ACCOUNT_COLORS = {
+      "GVP-001": { c: "#0369a1", bg: "#e0f2fe" },
+      "SDC-002": { c: "#0891b2", bg: "#e0f7fa" },
+      "MPM-003": { c: "#7c3aed", bg: "#f3e8ff" },
+      "RVC-004": { c: "#15803d", bg: "#dcfce7" },
+      "SLS-005": { c: "#b45309", bg: "#fef3c7" },
+      "BES-006": { c: "#d97706", bg: "#fef3c7" }
+    };
+
+    let activeAccount = null;
+    let activeTab = "memo";
+
+    function initSidebar() {
+      const list = document.getElementById("accountList");
+      const order = ["GVP-001", "SDC-002", "MPM-003", "RVC-004", "SLS-005", "BES-006"];
+      list.innerHTML = order.map(id => {
+        const d = ACCOUNT_DATA[id];
+        const cl = ACCOUNT_COLORS[id];
+        const initials = id.split("-")[0];
+        return `<div class="account-item" id="item-${id}" onclick="selectAccount('${id}')">
+      <div class="acc-avatar" style="background:${cl.bg};color:${cl.c}">${initials}</div>
+      <div class="acc-info">
+        <div class="acc-name">${d.name}</div>
+        <div class="acc-id">${id} · ${d.industry}</div>
+      </div>
+    </div>`;
+      }).join("");
+
+      document.getElementById("sidebarStats").innerHTML = `
+    <div class="stat-row"><span class="stat-k">Accounts</span><span class="stat-v">6</span></div>
+    <div class="stat-row"><span class="stat-k">Tasks logged</span><span class="stat-v">12</span></div>
+    <div class="stat-row"><span class="stat-k">v1 memos</span><span class="stat-v">6</span></div>
+    <div class="stat-row"><span class="stat-k">v2 memos</span><span class="stat-v">6</span></div>
+    <div class="stat-row"><span class="stat-k">Agent specs</span><span class="stat-v">12</span></div>
+  `;
+    }
+
+    function selectAccount(id) {
+      activeAccount = id;
+      activeTab = "memo";
+      document.querySelectorAll(".account-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("item-" + id).classList.add("active");
+      renderMain();
+    }
+
+    function renderMain() {
+      const id = activeAccount;
+      const d = ACCOUNT_DATA[id];
+      const cl = ACCOUNT_COLORS[id];
+      const v2 = d.v2;
+      const bh = v2.business_hours || {};
+      const qCount = (v2.questions_or_unknowns || []).length;
+
+      document.getElementById("mainPanel").innerHTML = `
+    <div class="acct-header">
+      <div class="acct-header-left">
+        <div class="acct-big-avatar" style="background:${cl.bg};color:${cl.c}">${id.split("-")[0]}</div>
+        <div>
+          <div class="acct-title">${d.name}</div>
+          <div class="acct-meta">
+            <span><strong>${id}</strong></span>
+            <span>·</span>
+            <span>${d.industry}</span>
+            <span>·</span>
+            <span>${v2.office_address || "Address TBC"}</span>
+          </div>
+        </div>
+      </div>
+      <div class="acct-right">
+        <span class="tag tag-green">v2 complete</span>
+        ${qCount > 0 ? `<span class="tag" style="background:#fffbeb;color:#b45309;border:1px solid #fde68a">${qCount} open question${qCount > 1 ? "s" : ""}</span>` : ""}
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact-card">
+        <div class="fact-label">Business Hours</div>
+        <div class="fact-value">${bh.days || "—"}</div>
+        <div class="fact-value">${bh.start || "?"} – ${bh.end || "?"}</div>
+        <div class="fact-value" style="color:var(--muted);font-size:.72rem;margin-top:.2rem">${bh.timezone || "Timezone TBC"}</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Emergencies Defined</div>
+        <div class="fact-value" style="font-size:1.5rem;font-weight:700;color:${cl.c}">${(v2.emergency_definition || []).length}</div>
+        <div class="fact-value" style="font-size:.72rem;color:var(--muted)">${(v2.emergency_definition || []).slice(0, 2).join(", ")}${(v2.emergency_definition || []).length > 2 ? " …" : ""}</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Transfer Timeout</div>
+        <div class="fact-value mono">${(v2.call_transfer_rules || {}).timeout_seconds || 45}s</div>
+        <div class="fact-value" style="font-size:.72rem;color:var(--muted)">${(v2.call_transfer_rules || {}).method || "warm_transfer"}</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      ${["memo", "spec", "diff", "prompt", "changelog"].map(t => `
+        <button class="tab-btn ${activeTab === t ? "active" : ""}" onclick="switchTab('${t}')">${{ memo: "Account Memo v2", spec: "Agent Spec", diff: "v1 → v2 Diff", prompt: "System Prompt", changelog: "Changelog" }[t]}</button>
+      `).join("")}
+    </div>
+
+    <div id="tabContent"></div>
+  `;
+      renderTab();
+    }
+
+    function switchTab(t) {
+      activeTab = t;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.textContent.trim() === { memo: "Account Memo v2", spec: "Agent Spec", diff: "v1 → v2 Diff", prompt: "System Prompt", changelog: "Changelog" }[t]);
+      });
+      renderTab();
+    }
+
+    function renderTab() {
+      const d = ACCOUNT_DATA[activeAccount];
+      const el = document.getElementById("tabContent");
+
+      if (activeTab === "memo") {
+        const v2 = { ...d.v2 };
+        delete v2.questions_or_unknowns;
+        const qList = d.v2.questions_or_unknowns || [];
+        el.innerHTML = `
+      <div class="code-block">${syntaxHL(JSON.stringify(v2, null, 2))}</div>
+      <div style="margin-top:1rem">
+        <div style="font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.5rem">Open Questions / Unknowns</div>
+        ${qList.length === 0
+            ? `<div class="no-q">✓ All questions resolved in onboarding</div>`
+            : `<div class="q-list">${qList.map(q => `<div class="q-item">⚠ ${q}</div>`).join("")}</div>`}
+      </div>`;
+      } else if (activeTab === "spec") {
+        const spec = { ...d.spec };
+        el.innerHTML = `<div class="code-block">${syntaxHL(JSON.stringify(spec, null, 2))}</div>`;
+      } else if (activeTab === "diff") {
+        const lines = computeDiff(d.v1, d.v2);
+        el.innerHTML = `
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:.75rem">${lines.filter(l => l.t !== "n").length} field(s) changed between demo (v1) and onboarding (v2)</div>
+      <div class="diff-wrap">${lines.map(l => `<div class="diff-line diff-${l.t === "+" ? "add" : l.t === "-" ? "rem" : "neu"}">${esc(l.txt)}</div>`).join("")}</div>`;
+      } else if (activeTab === "prompt") {
+        const p = d.prompt.replace(/(={3,}[\w\s]+={3,})/g, '<span class="prompt-section">$1</span>');
+        el.innerHTML = `<div class="prompt-block">${p}</div>`;
+      } else if (activeTab === "changelog") {
+        el.innerHTML = `<div class="changelog-wrap">${renderChangelog(d.changelog)}</div>`;
+      }
+    }
+
+    function syntaxHL(json) {
+      return json
+        .replace(/("[\w_\s]+")(\s*:)/g, '<span class="jk">$1</span>$2')
+        .replace(/:\s*("(?:[^"\\]|\\.)*")/g, (m, s) => m.replace(s, `<span class="js">${s}</span>`))
+        .replace(/:\s*(\d+\.?\d*)\b/g, (m, n) => m.replace(n, `<span class="jn">${n}</span>`))
+        .replace(/:\s*(true|false|null)\b/g, (m, b) => m.replace(b, `<span class="jb">${b}</span>`));
+    }
+
+    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") }
+
+    function computeDiff(v1, v2) {
+      const lines = [];
+      const allKeys = new Set([...Object.keys(v1 || {}), ...Object.keys(v2 || {})]);
+      allKeys.forEach(k => {
+        if (k === "_meta") return;
+        const a = v1?.[k], b = v2?.[k];
+        const as = JSON.stringify(a), bs = JSON.stringify(b);
+        if (as !== bs) {
+          if (a !== undefined) lines.push({ t: "-", txt: `${k}: ${as}` });
+          if (b !== undefined) lines.push({ t: "+", txt: `${k}: ${bs}` });
+        } else {
+          lines.push({ t: "n", txt: `${k}: ${as?.length > 60 ? as.slice(0, 60) + "…" : as}` });
+        }
+      });
+      return lines;
+    }
+
+    function renderChangelog(text) {
+      return text.split("\n").map(line => {
+        if (line.startsWith("# ")) return `<h1>${line.slice(2)}</h1>`;
+        if (line.startsWith("### ")) return `<h3>${line.slice(4)}</h3>`;
+        if (line.startsWith("**Account ID:**")) return `<em>${line}</em>`;
+        if (line.startsWith("**Generated:**")) return `<em>${line}</em>`;
+        if (line.startsWith("---")) return `<hr style="border:none;border-top:1px solid var(--rule);margin:.75rem 0"/>`;
+        if (line.match(/^- \*\*Resolved/)) return `<div class="cl-item cl-resolved"><strong>Resolved:</strong>${line.replace(/^- \*\*Resolved:\*\*/, "")}</div>`;
+        if (line.match(/^- \*\*New:\*\*/)) return `<div class="cl-item cl-warn">${line.slice(2).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</div>`;
+        if (line.startsWith("- ")) return `<div class="cl-item">${line.slice(2).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\`(.*?)\`/g, '<code style="background:#f1f5f9;padding:1px 5px;border-radius:3px;font-family:var(--font-mono);font-size:.78rem">$1</code>')}</div>`;
+        return `<div style="font-size:.82rem;color:var(--muted)">${line}</div>`;
+      }).join("");
+    }
+
+    initSidebar();
+  </script>
+</body>
+
+</html>

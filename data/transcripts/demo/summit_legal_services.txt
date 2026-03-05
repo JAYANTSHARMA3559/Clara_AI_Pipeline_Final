@@ -1,0 +1,43 @@
+Sales Rep: Hey, thanks for connecting today. I'm Pat from Clara AI. Tell me about your firm.
+
+Client: Hi Pat. I'm Rebecca Chen, I'm the office manager at Summit Legal Services. We're a small law firm here in Chicago. We focus on family law — divorce, custody, child support, adoption. We also do some estate planning.
+
+Sales Rep: Got it, thanks. How many attorneys are at the firm?
+
+Client: Three. We have Managing Partner Linda Vasquez, Senior Associate Thomas Grant, and Associate Jessica Park.
+
+Sales Rep: And what are your office hours?
+
+Client: Monday through Friday, nine AM to six PM, Central time.
+
+Sales Rep: Does the firm handle any after-hours urgent situations?
+
+Client: Occasionally, yes. If there's a custody emergency — like a client is worried about child safety, or there's a protective order situation — those are urgent. Attorney Vasquez wants to be notified about those.
+
+Sales Rep: So what should the AI do in that scenario?
+
+Client: Collect the caller's name, phone, and a brief summary of the situation. Then try to transfer to Linda's cell. If she doesn't pick up, assure the caller that we've relayed the message and she'll call back within two hours. If it's a genuine danger situation, also advise them to call 911.
+
+Sales Rep: Very important distinction. And during business hours?
+
+Client: In the daytime, new clients calling for consultations should be routed to our intake coordinator, Maria. She does the initial screening — makes sure we don't have a conflict of interest and gathers basic case info. Existing clients usually know their attorney's name, so the agent should ask and transfer accordingly.
+
+Sales Rep: And after-hours non-urgent calls?
+
+Client: Take a message. Name, phone, whether they're a new or existing client, and what it's regarding. We'll follow up within one business day.
+
+Sales Rep: Any systems you use?
+
+Client: We use Clio for case management. The AI shouldn't reference Clio or any internal systems to callers, obviously. And it definitely should not provide any legal advice or opinions — just handle routing and messages.
+
+Sales Rep: Absolutely. What's the office address?
+
+Client: 200 West Madison Street, Suite 1500, Chicago, Illinois.
+
+Sales Rep: Great. Anything else?
+
+Client: I think that covers the basics. We'll probably have more details around how Maria does intake during the onboarding call.
+
+Sales Rep: Perfect, we'll set that up. Thanks, Rebecca.
+
+Client: Thanks, Pat.

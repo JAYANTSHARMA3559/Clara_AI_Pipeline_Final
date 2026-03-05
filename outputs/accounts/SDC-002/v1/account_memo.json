@@ -1,0 +1,44 @@
+{
+  "account_id": "SDC-002",
+  "company_name": "Sunshine Dental Care",
+  "business_hours": {
+    "days": "Monday through Thursday",
+    "start": "7:00 AM",
+    "end": "8:30 AM",
+    "timezone": "US/Pacific"
+  },
+  "office_address": "7855 Convoy Court, Suite 200, San Diego, California",
+  "services_supported": [
+    "Cleaning",
+    "Crown",
+    "Filling",
+    "Invisalign",
+    "Orthodontic",
+    "Veneer",
+    "Whitening"
+  ],
+  "emergency_definition": [
+    "Broken Crown",
+    "Knocked-Out Tooth",
+    "Severe Tooth Pain"
+  ],
+  "emergency_routing_rules": {
+    "on_call_contact": "Ramirez",
+    "callback_window": "an hours"
+  },
+  "non_emergency_routing_rules": {
+    "receptionist": "Tanya",
+    "intake": "She"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "integration_constraints": [
+    "Uses Dentrix — do not book directly"
+  ],
+  "after_hours_flow_summary": "Get their name and phone, find out what the emergency is, and try to connect them to Dr. Ramirez. If he doesn't answer, let the patient know they'll get a call back within an hour and to head to the ER if the pain is unbearable. Just take a message and we'll call them back when we open next.",
+  "office_hours_flow_summary": "During the day, most calls should go to our receptionist, Tanya. She handles new patient intake and schedules appointments. If it's a billing question, those should go to Lisa in our billing departmen...",
+  "questions_or_unknowns": [],
+  "notes": ""
+}

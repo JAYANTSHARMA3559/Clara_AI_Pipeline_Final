@@ -1,0 +1,43 @@
+Sales Rep: Hey, thanks for hopping on. I'm Sam from Clara AI. Tell me a little about your company.
+
+Client: Hey Sam. I'm Karen Torres, operations manager at Metro Property Management. We manage about 60 residential units across three apartment complexes in Denver.
+
+Sales Rep: Nice, that's a decent portfolio. What kind of calls do you usually get from tenants?
+
+Client: All kinds. Maintenance requests are the big one — leaky faucets, broken AC, that sort of thing. We also get calls about rent payments, lease questions, lockouts, and noise complaints.
+
+Sales Rep: What are your office hours?
+
+Client: Monday through Friday, nine AM to five PM Mountain time. We're closed weekends but we have an emergency maintenance line.
+
+Sales Rep: What counts as an emergency for you guys?
+
+Client: Anything that could cause property damage or is a safety risk. So, flooding, gas leaks, no heat in winter, electrical issues, fire alarm problems. A clogged toilet at two AM is not an emergency — that can wait.
+
+Sales Rep: Ha, fair enough. So when there's a real emergency after hours, what's the process?
+
+Client: We have a maintenance coordinator, Jorge, who's on call after hours. The AI should get the tenant's name, unit number, phone number, and a description of the issue, then try to reach Jorge. If he doesn't answer, let the tenant know we received the request and someone will reach out within the hour.
+
+Sales Rep: And during business hours, how should calls be routed?
+
+Client: For maintenance issues, route to our maintenance line. For lease or payment questions, those go to our admin team — usually Rachel handles those. General inquiries can go to reception.
+
+Sales Rep: What about after-hours non-emergency calls?
+
+Client: Take a message. Tenant name, unit number, what they need. We'll handle it the next business day.
+
+Sales Rep: Any software or tools we should be aware of?
+
+Client: We use Buildium for property management. Don't need the AI to connect to it, but the agent shouldn't promise any specific timelines for maintenance resolution since that depends on the issue and contractor availability.
+
+Sales Rep: What's your office address, in case tenants ask?
+
+Client: 1100 Champa Street, Suite 450, Denver, Colorado.
+
+Sales Rep: Great. Anything else come to mind?
+
+Client: One thing — we have three properties: Lakeview Apartments, Pine Ridge Apartments, and Elmwood Terrace. It would be helpful if the AI could ask which property the tenant is calling about so we can route appropriately.
+
+Sales Rep: That's a great detail, we'll make sure to include that. Thanks, Karen.
+
+Client: Thanks, Sam.

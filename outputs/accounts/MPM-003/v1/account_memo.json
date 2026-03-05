@@ -1,0 +1,39 @@
+{
+  "account_id": "MPM-003",
+  "company_name": "Metro Property Mgmt",
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "9:00 AM",
+    "end": "5:00 PM",
+    "timezone": "US/Mountain"
+  },
+  "office_address": "1100 Champa Street, Suite 450, Denver, Colorado",
+  "services_supported": [
+    "Lockout",
+    "Maintenance Request"
+  ],
+  "emergency_definition": [
+    "Electrical Issue",
+    "Fire Alarm",
+    "Flooding",
+    "Gas Leak",
+    "No Heat"
+  ],
+  "emergency_routing_rules": {
+    "on_call_contact": "It"
+  },
+  "non_emergency_routing_rules": {
+    "admin": "Usually"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "integration_constraints": [
+    "Uses Buildium — do not book directly"
+  ],
+  "after_hours_flow_summary": "We have a maintenance coordinator, Jorge, who's on call after hours. The AI should get the tenant's name, unit number, phone number, and a description of the issue, then try to reach Jorge. If he doesn't answer, let the tenant know we received the request and someone will reach out within the hour. Take a message. Tenant name, unit number, what they need. We'll handle it the next business day.",
+  "office_hours_flow_summary": "For maintenance issues, route to our maintenance line. For lease or payment questions, those go to our admin team — usually Rachel handles those. General inquiries can go to reception.",
+  "questions_or_unknowns": [],
+  "notes": ""
+}

@@ -1,0 +1,47 @@
+Onboarding Rep: Hey Rebecca, this is Pat from Clara AI. Let's wrap up the agent configuration today.
+
+Client: Hi Pat. Sounds good, I've got my notes ready.
+
+Onboarding Rep: Perfect. Office hours — Monday through Friday, nine to six, Central time. All correct?
+
+Client: We added an evening. On Tuesdays, Attorney Vasquez holds late consultations until eight PM. So Tuesdays are nine to eight. All other weekdays are nine to six.
+
+Onboarding Rep: Got it. Tuesdays extended to eight PM. Services — family law, divorce, custody, child support, adoption, estate planning. Anything changed?
+
+Client: We're adding mediation services starting next month. So include that — mediation for family disputes.
+
+Onboarding Rep: Noted. Emergency definition — custody emergencies involving child safety, protective order situations. Anything else?
+
+Client: Yes. If a client says they've been served with emergency court papers and need to respond within 24 hours, that's urgent too. The AI should treat that the same as a custody emergency — try to reach Linda immediately.
+
+Onboarding Rep: Good call. Attorney Vasquez's cell is still the transfer target for emergencies?
+
+Client: Yes. But update the callback window — Linda said she can commit to calling back within one hour, not two.
+
+Onboarding Rep: Great improvement. Transfer timeout?
+
+Client: Sixty seconds, then leave the message.
+
+Onboarding Rep: During business hours — Maria handles intake for new clients. Existing clients routed by attorney name. Anything new?
+
+Client: A couple things. We hired a paralegal, Kevin, who handles document intake. If a client calls saying they need to submit documents or ask about document status, route them to Kevin. Also, Maria now asks three screening questions before routing new clients: their name, what type of case, and whether they've consulted another attorney on this matter. That last one is for conflict checks.
+
+Onboarding Rep: Very thorough. After-hours non-emergency — take a message, name, phone, new or existing client, what it's regarding?
+
+Client: Exactly, same as before. One addition — also ask them if this is time-sensitive, meaning does it need attention by tomorrow morning. That helps us prioritize.
+
+Onboarding Rep: Smart. Clio still the case management system?
+
+Client: Yes, Clio. And remember — no legal advice from the AI. It must not interpret case details or offer opinions.
+
+Onboarding Rep: Absolutely, that's critical. Office address — 200 West Madison Street, Suite 1500, Chicago?
+
+Client: Correct. Oh and one thing — we now have free 30-minute initial consultations for new family law clients. The agent should mention that to new callers if they ask about cost.
+
+Onboarding Rep: That's a great selling point. We'll work that into the prompt. Anything else?
+
+Client: I think that covers everything. We're excited to get this running.
+
+Onboarding Rep: Same here. We'll finalize v2 and share it. Thanks, Rebecca.
+
+Client: Thanks, Pat.

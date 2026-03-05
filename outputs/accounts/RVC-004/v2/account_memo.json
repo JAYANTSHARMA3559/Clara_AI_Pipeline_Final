@@ -1,0 +1,47 @@
+{
+  "notes": "One thing — we get a lot of calls asking about our boarding services. We don't do boarding, but we partner with Happy Tails Pet Resort. Their number is 503-555-0234. If someone asks about boarding, give them that referral.",
+  "office_address": "3420 SE Hawthorne Boulevard",
+  "integration_constraints": [
+    "Uses Cornerstone — do not book directly",
+    "Uses IDEXX — do not book directly"
+  ],
+  "after_hours_flow_summary": "Take a message — name, phone, pet's name, what they need. We call back when we open.",
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "questions_or_unknowns": [
+    "emergency_definition not found"
+  ],
+  "account_id": "RVC-004",
+  "emergency_definition": [],
+  "services_supported": [
+    "Blood Work",
+    "Cleaning",
+    "Dermatology",
+    "Diagnostic",
+    "Spay And Neuter",
+    "Vaccination",
+    "Wellness Exam",
+    "X-Ray",
+    "Acupuncture",
+    "Ultrasound"
+  ],
+  "office_hours_flow_summary": "Yes, same setup. Angela is still the primary for emergency triage during the day. Kim handles routine calls. One thing to add though — if someone is calling about medication refills, the agent should ...",
+  "emergency_routing_rules": {
+    "referral_numbers": [
+      "503-555-0199",
+      "503-555-0234"
+    ]
+  },
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "7:30 AM",
+    "end": "6:00 PM",
+    "timezone": "US/Pacific"
+  },
+  "non_emergency_routing_rules": {
+    "front_desk": "Kim"
+  },
+  "company_name": "Riverside Vet Clinic"
+}

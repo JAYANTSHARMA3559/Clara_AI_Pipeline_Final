@@ -1,0 +1,266 @@
+{
+    "name": "Clara AI - Transcript to Agent Pipeline",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": "start-001",
+            "name": "Start",
+            "type": "n8n-nodes-base.start",
+            "typeVersion": 1,
+            "position": [
+                100,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "functionCode": "// Read transcript files from the data directory\nconst fs = require('fs');\nconst path = require('path');\nconst baseDir = $env.PROJECT_DIR || '.';\nconst demoDir = path.join(baseDir, 'data', 'transcripts', 'demo');\nconst files = fs.readdirSync(demoDir).filter(f => f.endsWith('.txt'));\n\nreturn files.map(file => ({\n  json: {\n    account_key: file.replace('.txt', ''),\n    transcript_path: path.join(demoDir, file),\n    stage: 'demo'\n  }\n}));"
+            },
+            "id": "read-transcripts-001",
+            "name": "Read Transcripts",
+            "type": "n8n-nodes-base.function",
+            "typeVersion": 1,
+            "position": [
+                300,
+                300
+            ],
+            "notesInFlow": true,
+            "notes": "Scans the data/transcripts/demo directory and creates one work item per transcript file."
+        },
+        {
+            "parameters": {
+                "command": "python scripts/transcript_normalizer.py \"{{ $json.transcript_path }}\""
+            },
+            "id": "normalize-001",
+            "name": "Normalize Transcript",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                500,
+                300
+            ],
+            "notesInFlow": true,
+            "notes": "Runs the transcript normalizer to strip timestamps, clean speaker labels, and normalize whitespace."
+        },
+        {
+            "parameters": {
+                "command": "python -c \"import sys; sys.path.insert(0, 'scripts'); from info_extractor import extract; from transcript_normalizer import normalize_file; import json; data = extract(normalize_file('{{ $json.transcript_path }}'), account_id='{{ $json.account_key }}'); print(json.dumps(data))\""
+            },
+            "id": "extract-001",
+            "name": "Extract Information",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                700,
+                300
+            ],
+            "notesInFlow": true,
+            "notes": "Runs rule-based extraction to pull structured fields (hours, services, emergencies, routing) from the normalized transcript."
+        },
+        {
+            "parameters": {
+                "command": "python -c \"import sys; sys.path.insert(0, 'scripts'); from memo_generator import build_memo; from schema_validator import validate_memo; import json; data = json.loads(sys.stdin.read()); memo = build_memo(data); errors = validate_memo(memo); print(json.dumps({'memo': memo, 'valid': len(errors) == 0, 'errors': errors}))\""
+            },
+            "id": "validate-memo-001",
+            "name": "Generate & Validate Memo",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                900,
+                300
+            ],
+            "notesInFlow": true,
+            "notes": "Builds the Account Memo JSON and validates it against the JSON Schema. Records any validation warnings."
+        },
+        {
+            "parameters": {
+                "command": "python -c \"import sys; sys.path.insert(0, 'scripts'); from agent_spec_generator import build_agent_spec; import json; memo = json.loads(sys.stdin.read()); spec = build_agent_spec(memo, version='v1'); print(json.dumps(spec))\""
+            },
+            "id": "gen-spec-001",
+            "name": "Generate Agent Spec",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1100,
+                300
+            ],
+            "notesInFlow": true,
+            "notes": "Produces the Retell Agent Specification including the system prompt with business-hours and after-hours call flows."
+        },
+        {
+            "parameters": {
+                "command": "python scripts/pipeline.py \"{{ $json.account_key }}\" demo"
+            },
+            "id": "store-v1-001",
+            "name": "Store v1 Outputs",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1300,
+                300
+            ],
+            "notesInFlow": true,
+            "notes": "Saves the Account Memo, Agent Spec, and System Prompt to outputs/accounts/{id}/v1/."
+        },
+        {
+            "parameters": {
+                "command": "python -c \"import sys; sys.path.insert(0, 'scripts'); from task_tracker import log_task; log_task('outputs/task_log.json', '{{ $json.account_key }}', 'demo_processing')\""
+            },
+            "id": "track-demo-001",
+            "name": "Log Demo Task",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1500,
+                300
+            ],
+            "notesInFlow": true,
+            "notes": "Creates a task tracker entry for the demo processing stage."
+        },
+        {
+            "parameters": {
+                "command": "python scripts/pipeline.py \"{{ $json.account_key }}\" onboarding"
+            },
+            "id": "process-onboarding-001",
+            "name": "Process Onboarding",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1700,
+                300
+            ],
+            "notesInFlow": true,
+            "notes": "Loads v1, processes the onboarding transcript, merges updates into v2, generates changelog."
+        },
+        {
+            "parameters": {
+                "command": "python -c \"import sys; sys.path.insert(0, 'scripts'); from task_tracker import log_task; log_task('outputs/task_log.json', '{{ $json.account_key }}', 'onboarding_processing')\""
+            },
+            "id": "track-onboard-001",
+            "name": "Log Onboarding Task",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1900,
+                300
+            ],
+            "notesInFlow": true,
+            "notes": "Creates a task tracker entry for the onboarding processing stage."
+        }
+    ],
+    "connections": {
+        "Start": {
+            "main": [
+                [
+                    {
+                        "node": "Read Transcripts",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Read Transcripts": {
+            "main": [
+                [
+                    {
+                        "node": "Normalize Transcript",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Normalize Transcript": {
+            "main": [
+                [
+                    {
+                        "node": "Extract Information",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Extract Information": {
+            "main": [
+                [
+                    {
+                        "node": "Generate & Validate Memo",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Generate & Validate Memo": {
+            "main": [
+                [
+                    {
+                        "node": "Generate Agent Spec",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Generate Agent Spec": {
+            "main": [
+                [
+                    {
+                        "node": "Store v1 Outputs",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Store v1 Outputs": {
+            "main": [
+                [
+                    {
+                        "node": "Log Demo Task",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Log Demo Task": {
+            "main": [
+                [
+                    {
+                        "node": "Process Onboarding",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Process Onboarding": {
+            "main": [
+                [
+                    {
+                        "node": "Log Onboarding Task",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "staticData": null,
+    "tags": [
+        {
+            "name": "clara-ai"
+        },
+        {
+            "name": "automation"
+        }
+    ],
+    "pinData": {},
+    "versionId": "1.0.0"
+}

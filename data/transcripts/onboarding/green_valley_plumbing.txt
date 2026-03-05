@@ -1,0 +1,47 @@
+Onboarding Rep: Hey Mike, welcome back. This is Alex again from Clara AI. We've got the initial draft set up based on our last conversation. Today I want to make sure we lock down all the operational details. Sound good?
+
+Client: Yeah, let's do it.
+
+Onboarding Rep: Great. So first — business hours. Last time you said Monday through Friday, eight to five. Is that still accurate?
+
+Client: Actually, let me update that. We recently started handling calls from seven thirty AM. So it's seven thirty to five, Monday through Friday. And we just added Saturday hours — eight AM to noon for emergency calls only.
+
+Onboarding Rep: Got it. Seven thirty to five weekdays, Saturdays eight to noon for emergencies only. What about the timezone — still Central?
+
+Client: Yep, Central time. Austin, Texas.
+
+Onboarding Rep: Perfect. Now regarding emergency definitions — you mentioned burst pipes, major leaks, sewer backups. Anything to add?
+
+Client: Yeah, add hot water heater failures to that list. When someone has no hot water and it's winter, that's pretty urgent. Also gas line leaks — if someone smells gas we want them to call 911 first, but if they call us we need to treat that as top priority.
+
+Onboarding Rep: Understood. Now for emergency routing — you mentioned Dave is your on-call tech. Is that still the case?
+
+Client: Dave is still on call weekday nights. But on Saturdays, it's actually our other technician, Carlos. So the routing depends on the day.
+
+Onboarding Rep: Got it. Dave for weekday emergencies, Carlos for Saturday emergencies. What's the transfer timeout — how long should the AI try before giving up?
+
+Client: Give it about 60 seconds. If nobody picks up, leave the message and assure the caller.
+
+Onboarding Rep: And for non-emergency calls, Sarah still handles scheduling?
+
+Client: Yes, Sarah's still at the front desk. But we hired a second person, Amanda, who helps with overflow. So if Sarah doesn't answer after 30 seconds, try Amanda.
+
+Onboarding Rep: Nice, that's a good backup. For after-hours non-emergencies — still taking messages?
+
+Client: Yes. Name, phone, issue. We call back next business day. But also ask them their preferred callback time if possible.
+
+Onboarding Rep: Smart. ServiceTitan — anything changed there?
+
+Client: Nope, same deal. The AI should never promise specific appointment times.
+
+Onboarding Rep: And do you want us to mention your office address if callers ask?
+
+Client: Yeah, same address — 4210 South Lamar Boulevard, Suite 108, Austin TX. Oh, and mention that parking is available in the back of the building. People always ask.
+
+Onboarding Rep: That's a great detail. Anything else we should know?
+
+Client: One thing — for the greeting, I want it to sound friendly but professional. Something like "Thank you for calling Green Valley Plumbing, how can I help you today?" Not robotic.
+
+Onboarding Rep: Love it. We'll make the voice natural and warm. I think we've got everything. We'll finalize the updated spec and send it over.
+
+Client: Sounds great, thanks Alex.

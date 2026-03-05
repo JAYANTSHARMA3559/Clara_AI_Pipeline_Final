@@ -1,0 +1,43 @@
+Sales Rep: Hi, thanks for taking the time. I'm Dana from Clara AI. What can you tell me about your clinic?
+
+Client: Hi Dana. I'm Dr. Tom Weatherford. I run Riverside Veterinary Clinic here in Portland, Oregon. We're a small animal clinic — dogs, cats, rabbits, that sort of thing. Been open about nine years.
+
+Sales Rep: Great. What services do you provide?
+
+Client: Wellness exams, vaccinations, dental cleanings for pets, spay and neuter surgeries, basic diagnostics — blood work, X-rays. We also handle some dermatology cases. We don't do orthopedic surgery though, we refer those to a specialty hospital.
+
+Sales Rep: Got it. And what are your clinic hours?
+
+Client: Monday through Friday, seven thirty AM to six PM. Saturdays we're open eight to noon. Closed Sundays.
+
+Sales Rep: Timezone?
+
+Client: Pacific time.
+
+Sales Rep: Do you handle after-hours emergencies?
+
+Client: We don't, actually. For true emergencies after hours, we refer people to the Portland Emergency Veterinary Hospital. Their number is 503-555-0199. We'd want the AI to give callers that info.
+
+Sales Rep: Very clear. And during business hours, how should calls be handled?
+
+Client: Most calls should go to our front desk — we have two receptionists, Angela and Kim. They handle appointment booking, prescription refill requests, and general questions. If someone says their pet is having an emergency during our hours, that gets priority — route it to Angela's direct line and she'll figure out if they need to come in immediately.
+
+Sales Rep: What about non-emergency calls after hours?
+
+Client: Same as the others probably — take a message with their name, phone, pet's name, and what they need. We'll call back when we open.
+
+Sales Rep: Any software systems to be aware of?
+
+Client: We use Cornerstone by IDEXX for patient records and scheduling. Again, don't have the AI book directly — Angela and Kim know the schedule and they'll handle it.
+
+Sales Rep: Office address?
+
+Client: 3420 SE Hawthorne Boulevard, Portland, Oregon.
+
+Sales Rep: Perfect. Anything else important?
+
+Client: I think we're good for now. This is a preliminary chat anyway, right? We can go deeper in the onboarding call.
+
+Sales Rep: Exactly. We'll draft something up and schedule that follow-up. Thanks, Dr. Weatherford.
+
+Client: Appreciate it, Dana.

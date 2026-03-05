@@ -1,0 +1,47 @@
+Sales Rep: Hi, thanks for meeting with us today. I'm Jordan from Clara AI. Can you give me a quick overview of your practice?
+
+Client: Hey Jordan, sure. I'm Dr. Priya Nair, I own Sunshine Dental Care. We're a family dental practice in San Diego. We've been open about seven years.
+
+Sales Rep: Awesome. And what kind of dental services do you offer?
+
+Client: We do general dentistry — cleanings, fillings, crowns. We also do cosmetic work like teeth whitening and veneers. And we handle some orthodontics, mostly Invisalign. We don't do oral surgery though, we refer those out.
+
+Sales Rep: Got it. What are your office hours?
+
+Client: We're open Monday through Thursday, eight thirty AM to five PM. Fridays we're open eight thirty to one PM. Closed on weekends.
+
+Sales Rep: And your timezone?
+
+Client: Pacific time. We're in San Diego.
+
+Sales Rep: Do you have any sort of after-hours emergency setup currently?
+
+Client: We do — for dental emergencies like a knocked-out tooth, severe tooth pain, or a broken crown, patients should call our emergency line. Dr. Ramirez covers emergencies after hours. He's one of our associates.
+
+Sales Rep: So what would you want the AI to do if someone calls with a dental emergency outside your hours?
+
+Client: Get their name and phone, find out what the emergency is, and try to connect them to Dr. Ramirez. If he doesn't answer, let the patient know they'll get a call back within an hour and to head to the ER if the pain is unbearable.
+
+Sales Rep: Makes sense. And during regular hours?
+
+Client: During the day, most calls should go to our receptionist, Tanya. She handles new patient intake and schedules appointments. If it's a billing question, those should go to Lisa in our billing department.
+
+Sales Rep: What about after-hours non-emergency calls?
+
+Client: Just take a message and we'll call them back when we open next.
+
+Sales Rep: Are there any systems you use for scheduling?
+
+Client: We use Dentrix. Similar to what you probably hear a lot — don't let the AI book appointments directly. Tanya needs to handle that because she checks insurance and availability manually.
+
+Sales Rep: Got it. What's your office address?
+
+Client: 7855 Convoy Court, Suite 200, San Diego, California.
+
+Sales Rep: Perfect. Anything else I should know?
+
+Client: I think that covers the basics for now. We can always fine-tune later.
+
+Sales Rep: Absolutely. We'll get a draft spec together and send it your way. Thanks, Dr. Nair.
+
+Client: Thanks, Jordan.

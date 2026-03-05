@@ -1,0 +1,47 @@
+{
+  "notes": "Yeah — for the greeting, I want it to say \"Thank you for calling Metro Property Management. Are you calling about an existing maintenance issue, a leasing inquiry, or something else?\" That way we can route faster.",
+  "office_address": "1100 Champa Street, Suite 450",
+  "integration_constraints": [
+    "Uses Buildium — do not book directly"
+  ],
+  "after_hours_flow_summary": "Forty-five seconds, then take a message.",
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "questions_or_unknowns": [
+    "services_supported not found"
+  ],
+  "account_id": "MPM-003",
+  "emergency_definition": [
+    "Electrical Issue",
+    "Fire Alarm",
+    "Flooding",
+    "Gas Leak",
+    "No Heat",
+    "Broken Lock",
+    "Security Issue"
+  ],
+  "services_supported": [
+    "Lockout",
+    "Maintenance Request"
+  ],
+  "office_hours_flow_summary": "Route calls to the front desk during business hours.",
+  "emergency_routing_rules": {
+    "on_call_contact": "It",
+    "referral_numbers": [
+      "720-555-0342"
+    ]
+  },
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "9:00 AM",
+    "end": "5:00 PM",
+    "timezone": "US/Mountain"
+  },
+  "non_emergency_routing_rules": {
+    "admin": "Usually",
+    "note": "no routing rules extracted"
+  },
+  "company_name": "Metro Property Mgmt"
+}

@@ -1,0 +1,50 @@
+{
+  "account_id": "BES-006",
+  "company_name": "Ben's Electric Solutions",
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "8:00 AM",
+    "end": "4:00 PM",
+    "timezone": "MST"
+  },
+  "office_address": "Calgary, Alberta, Canada",
+  "services_supported": [
+    "Service Calls",
+    "Outlet Replacement",
+    "EV Charger Installation",
+    "Hot Tub Hookup",
+    "Panel Upgrades",
+    "Pool Wiring",
+    "Renovations",
+    "Troubleshooting",
+    "LED Lighting",
+    "Aluminum Wiring Mitigation",
+    "Tenant Improvement"
+  ],
+  "emergency_definition": [
+    "Power Outage",
+    "Electrical Fault",
+    "Gas Station Pump Failure"
+  ],
+  "emergency_routing_rules": {
+    "on_call_contact": "Greg (Operations Manager)",
+    "transfer_timeout_seconds": 30,
+    "notes": "Greg now handles after-hours emergencies. Ben still available as escalation."
+  },
+  "non_emergency_routing_rules": {
+    "scheduling": "Greg (primary), Ben (overflow)",
+    "notes": "Greg now assists with scheduling and site visit coordination"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 30,
+    "method": "warm_transfer"
+  },
+  "integration_constraints": [
+    "Uses Jobber as CRM — do not book directly",
+    "Jobber integration with Clara is in progress"
+  ],
+  "after_hours_flow_summary": "Greg is now the primary on-call contact for after-hours emergencies. Ben available as escalation. For non-emergency calls, collect name, phone, and issue — follow up next business day.",
+  "office_hours_flow_summary": "Greg manages scheduling and quoting coordination. Route standard service calls to Greg. Ben handles complex quotes and field visits.",
+  "questions_or_unknowns": [],
+  "notes": "Business hours updated from 5:00 PM to 4:00 PM closing time. Greg Penoyer onboarded as Operations Manager. Pool Wiring added to services. Transfer timeout reduced to 30s from 45s."
+}

@@ -1,0 +1,50 @@
+{
+  "account_id": "BES-006",
+  "company_name": "Ben's Electric Solutions",
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "8:00 AM",
+    "end": "5:00 PM",
+    "timezone": "MST"
+  },
+  "office_address": "Calgary, Alberta, Canada",
+  "services_supported": [
+    "Service Calls",
+    "Outlet Replacement",
+    "EV Charger Installation",
+    "Hot Tub Hookup",
+    "Panel Upgrades",
+    "Renovations",
+    "Troubleshooting",
+    "LED Lighting",
+    "Aluminum Wiring Mitigation",
+    "Tenant Improvement"
+  ],
+  "emergency_definition": [
+    "Power Outage",
+    "Electrical Fault"
+  ],
+  "emergency_routing_rules": {
+    "on_call_contact": "Ben (owner)",
+    "notes": "Ben handles after-hours emergencies personally, primarily for regular property managers"
+  },
+  "non_emergency_routing_rules": {
+    "scheduling": "Ben (direct)",
+    "notes": "All admin and scheduling currently handled by Ben"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "integration_constraints": [
+    "Uses Jobber as CRM — do not book directly",
+    "Jobber integration with Clara is in progress"
+  ],
+  "after_hours_flow_summary": "Ben handles after-hours calls personally. For regular property managers (e.g. gas stations), Ben goes out for emergencies. For unknown callers, defer to next business day unless critical emergency.",
+  "office_hours_flow_summary": "Ben manages all calls himself. He is often out in the field doing quotes and site visits. Take message with name, number, and issue description — Ben will call back.",
+  "questions_or_unknowns": [
+    "business_hours.timezone not explicitly confirmed — assumed MST (Calgary, Alberta)",
+    "Exact office address not provided"
+  ],
+  "notes": "Ben has 30 years experience as an electrician, running his own company for 8 years. Currently sole proprietor. Has 3 vans + subcontractors. Uses Jobber CRM. Plans to hire Greg as operations manager. Interested in Clara Answers starter plan ($249/month, 500 min). Signed up for 3-month trial."
+}

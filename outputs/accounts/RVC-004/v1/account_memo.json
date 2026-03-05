@@ -1,0 +1,44 @@
+{
+  "account_id": "RVC-004",
+  "company_name": "Riverside Vet Clinic",
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "9:00 AM",
+    "end": "7:30 AM",
+    "timezone": "US/Pacific"
+  },
+  "office_address": "3420 SE Hawthorne Boulevard, Portland, Oregon",
+  "services_supported": [
+    "Blood Work",
+    "Cleaning",
+    "Dermatology",
+    "Diagnostic",
+    "Spay And Neuter",
+    "Vaccination",
+    "Wellness Exam",
+    "X-Ray"
+  ],
+  "emergency_definition": [],
+  "emergency_routing_rules": {
+    "referral_numbers": [
+      "503-555-0199"
+    ]
+  },
+  "non_emergency_routing_rules": {
+    "front_desk": "Angela"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "integration_constraints": [
+    "Uses Cornerstone — do not book directly",
+    "Uses IDEXX — do not book directly"
+  ],
+  "after_hours_flow_summary": "Same as the others probably — take a message with their name, phone, pet's name, and what they need. We'll call back when we open.",
+  "office_hours_flow_summary": "Most calls should go to our front desk — we have two receptionists, Angela and Kim. They handle appointment booking, prescription refill requests, and general questions. If someone says their pet is h...",
+  "questions_or_unknowns": [
+    "emergency_definition not found"
+  ],
+  "notes": "I think we're good for now. This is a preliminary chat anyway, right? We can go deeper in the onboarding call."
+}

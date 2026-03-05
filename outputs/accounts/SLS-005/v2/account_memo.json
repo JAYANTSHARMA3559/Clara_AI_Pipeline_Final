@@ -1,0 +1,45 @@
+{
+  "notes": "We added an evening. On Tuesdays, Attorney Vasquez holds late consultations until eight PM. So Tuesdays are nine to eight. All other weekdays are nine to six. | Correct. Oh and one thing — we now have free 30-minute initial consultations for new family law clients. The agent should mention that to new callers if they ask about cost.",
+  "office_address": "200 West Madison Street, Suite 1500, Chicago",
+  "integration_constraints": [
+    "Uses Clio — do not book directly"
+  ],
+  "after_hours_flow_summary": "Take a message with caller's name, phone, and reason for calling. Follow up next business day.",
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "questions_or_unknowns": [],
+  "account_id": "SLS-005",
+  "emergency_definition": [
+    "Child Safety",
+    "Custody Emergency",
+    "Protective Order",
+    "Emergency Court Paper"
+  ],
+  "services_supported": [
+    "Adoption",
+    "Child Support",
+    "Custody",
+    "Divorce",
+    "Estate Planning",
+    "Mediation"
+  ],
+  "office_hours_flow_summary": "Route calls to the front desk during business hours.",
+  "emergency_routing_rules": {
+    "on_call_contact": "Linda",
+    "callback_window": "two hours",
+    "note": "no routing rules extracted"
+  },
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "9:00 AM",
+    "end": "6:00 PM",
+    "timezone": "US/Central"
+  },
+  "non_emergency_routing_rules": {
+    "intake_coordinator": "Maria",
+    "intake": "Maria"
+  },
+  "company_name": "Summit Legal Services"
+}

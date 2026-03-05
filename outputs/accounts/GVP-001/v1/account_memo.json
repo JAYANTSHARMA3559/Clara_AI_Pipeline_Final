@@ -1,0 +1,45 @@
+{
+  "account_id": "GVP-001",
+  "company_name": "Green Valley Plumbing",
+  "business_hours": {
+    "days": "Monday through Friday",
+    "start": "8:00 AM",
+    "end": "5:00 PM",
+    "timezone": ""
+  },
+  "office_address": "4210 South Lamar Boulevard, Suite 108, Austin, Texas",
+  "services_supported": [
+    "Cleaning",
+    "Drain Cleaning",
+    "Faucet Replacement",
+    "Leak Repair",
+    "Re-Piping",
+    "Water Heater"
+  ],
+  "emergency_definition": [
+    "Burst Pipe",
+    "Major Leak",
+    "Sewer Backup"
+  ],
+  "emergency_routing_rules": {
+    "on_call_contact": "Dave",
+    "callback_window": "thirty minutes"
+  },
+  "non_emergency_routing_rules": {
+    "scheduling": "Sarah",
+    "front_desk": "Scheduling"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "method": "warm_transfer"
+  },
+  "integration_constraints": [
+    "Uses ServiceTitan — do not book directly"
+  ],
+  "after_hours_flow_summary": "Most of those should go to our front desk. Sarah handles scheduling and she's pretty much available all day during office hours. If she doesn't answer, take a message and we'll call back. Just take a message. Name, number, what they need, and let them know we'll reach out first thing in the morning.",
+  "office_hours_flow_summary": "Most of those should go to our front desk. Sarah handles scheduling and she's pretty much available all day during office hours. If she doesn't answer, take a message and we'll call back.",
+  "questions_or_unknowns": [
+    "business_hours.timezone could not be determined from the transcript"
+  ],
+  "notes": ""
+}
