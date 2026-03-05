@@ -4,6 +4,11 @@ Welcome! This is my submission for the Clara AI technical assignment. I've built
 
 My primary focus here was to treat this like a real internal product rather than just a quick script. The architecture relies on deterministic parsing, JSON schema validation, and safe data-merging to ensure it behaves predictably every time.
 
+## Demo Video
+
+Watch the project walkthrough here:
+
+https://www.loom.com/share/6265de337da9423ea89a7e4965cb432a
 ---
 
 ## 🚀 How It Works
